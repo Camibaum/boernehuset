@@ -13,7 +13,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "astro": "5.18.2"
+    "astro": "7.3.8"
   },
   "overrides": {
     "unifont": "0.7.3"
