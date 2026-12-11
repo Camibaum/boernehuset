@@ -1,0 +1,179 @@
+<section id="introduktion" class="introduction" aria-label="Om Børnehuset">
+  <div class="intro-text">
+    <p>På Louisiana har børnene deres helt eget sted. I Børnehuset kan I lade kreativiteten spire og samværet udfolde sig. Her er alle børn mellem 4 og 16 år velkomne til at gå på opdagelse i et af vores mange åbne værksteder, vores fortællerum, bygge med LEGO eller dykke ned i vores klæd-ud-kasse.</p>
+  </div>
+
+  <aside class="practical-info" aria-label="Praktisk information">
+    <div class="practical-text">
+      <p>Åbent tirsdag–søndag kl. 11–18. Børnehusets værksteder lukker kl. 17.30. Enkelte værksteder lukker klokken 17.</p>
+
+      <p>Børn & unge under 18 år har gratis entré til museet og Børnehus. Børn under 14 år skal som udgangspunkt følges med en voksen rundt på museet. I Louisiana Børnehus skal børn være i selskab med en voksen under hele besøget.</p>
+    </div>
+
+    <div class="practical-links">
+      <a href="#praktisk">Spørgsmål & praktik</a>
+      <a href="#boernecafe">Børnecaféens Menu</a>
+      <a href="https://louisiana.dk/">Køb billetter</a>
+    </div>
+  </aside>
+
+  <div class="intro-image">
+    <img src="/images/02_main.webp" alt="Et barn og en voksen oplever kunsten sammen på Louisiana" loading="lazy" decoding="async" />
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .introduction {
+    display: grid;
+    grid-template-columns: 25% 47% 3.5% 19% 5.5%;
+    grid-template-rows: auto auto;
+    align-items: start;
+    row-gap: clamp(120px, 15vw, 240px);
+    padding-top: clamp(80px, 7vw, 120px);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  /* Introduktionstekst */
+
+  .intro-text {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 24px;
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.6vw, 24px);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .intro-text p {
+    margin: 0;
+  }
+
+  /* Praktisk information */
+
+  .practical-info {
+    grid-column: 4;
+    grid-row: 1 / 3;
+    font-family: var(--font-body);
+    font-size: clamp(13px, 1vw, 16px);
+    line-height: 1.7;
+  }
+
+  .practical-text {
+    font-style: italic;
+  }
+
+  .practical-text p {
+    margin: 0 0 24px;
+  }
+
+  /* Tekstlinks */
+
+  .practical-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.5;
+  }
+
+  .practical-links a {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .practical-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .practical-links a:hover::after {
+    transform: scaleX(0);
+  }
+
+  .practical-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Billede */
+
+  .intro-image {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .intro-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.21 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Tablet og mobil */
+
+  @media (max-width: 1023px) {
+    .introduction {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      row-gap: 40px;
+      padding-top: 64px;
+    }
+
+    .intro-text,
+    .practical-info {
+      grid-column: 1;
+      grid-row: auto;
+      padding: 0 var(--page-gutter);
+    }
+
+    .intro-text {
+      font-size: 18px;
+    }
+
+    .practical-info {
+      font-size: 14px;
+    }
+
+    .intro-image {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .introduction {
+      padding-top: 48px;
+      row-gap: 32px;
+    }
+
+    .intro-text {
+      font-size: 16px;
+    }
+
+    .intro-image img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* Reduceret bevægelse */
+
+  @media (prefers-reduced-motion: reduce) {
+    .practical-links a::after {
+      transition: none;
+    }
+  }
+</style>

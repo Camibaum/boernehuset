@@ -1,0 +1,41 @@
+---
+interface Props {
+  direction?: "down" | "right" | "up" | "left";
+  size?: number;
+  color?: string;
+}
+const { direction = "down", size = 66, color = "currentColor" }: Props = Astro.props;
+
+const rotations = {
+  down: "0deg",
+  right: "-90deg",
+  up: "180deg",
+  left: "90deg",
+};
+---
+
+<span
+  class="arrow"
+  aria-hidden="true"
+  style={{
+    "--arrow-size": `${size}px`,
+    "--arrow-color": color,
+    "--arrow-rotation": rotations[direction],
+  }}
+></span>
+
+<style>
+  .arrow {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--arrow-size);
+    aspect-ratio: 66 / 63;
+
+    background-color: var(--arrow-color);
+
+    -webkit-mask: url("/images/arrow.svg") center / contain no-repeat;
+    mask: url("/images/arrow.svg") center / contain no-repeat;
+
+    transform: rotate(var(--arrow-rotation));
+  }
+</style>

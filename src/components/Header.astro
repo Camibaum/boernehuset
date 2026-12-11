@@ -1,0 +1,342 @@
+---
+import Arrow from "./Arrow.astro";
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <!-- Åbningstider og sprogvalg -->
+    <div class="header-info">
+      <a class="opening-hours" href="#praktisk">
+        Åbningstider
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 9L12 16L19 9" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </a>
+
+      <div class="language-switch">
+        <span aria-current="true">Da</span>
+        <Arrow direction="right" size={28} color="currentColor" />
+        <a href="https://louisiana.dk/en/" lang="en">
+          En
+        </a>
+      </div>
+    </div>
+
+    <!-- Louisiana-logo -->
+    <a class="logo" href="https://louisiana.dk/" aria-label="Louisiana – forside">
+      LOUISIANA
+    </a>
+
+    <!-- Desktopnavigation -->
+    <nav class="desktop-nav" aria-label="Hovednavigation">
+      <a href="#praktisk">Planlæg dit besøg</a>
+      <a href="https://louisiana.dk/udstillinger/">Udstillinger</a>
+      <a href="#program">Det sker</a>
+      <a href="https://louisiana.dk/museet/">Museet</a>
+
+      <a class="icon-link" href="https://louisiana.dk/?s=" aria-label="Søg på Louisiana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.2" />
+          <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </a>
+    </nav>
+
+    <!-- Mobilnavigation -->
+    <div class="mobile-actions">
+      <a class="icon-link" href="#praktisk" aria-label="Se åbningstider">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2" />
+          <path d="M12 6V12L16 15" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </a>
+
+      <a class="icon-link" href="https://louisiana.dk/?s=" aria-label="Søg på Louisiana">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.2" />
+          <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobilmenu -->
+  <nav id="site-menu" aria-label="Mobilnavigation" hidden>
+    <a href="#introduktion">Om Børnehuset</a>
+    <a href="#udforsk">Udforsk Børnehuset</a>
+    <a href="#vaerksteder">Åbne værksteder</a>
+    <a href="#program">På programmet</a>
+    <a href="#praktisk">Planlæg dit besøg</a>
+  </nav>
+</header>
+
+<style>
+  /* Header */
+
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    color: var(--color-white);
+
+    background: linear-gradient(to bottom, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 20%) 65%, transparent 100%);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 23% auto 1fr;
+    align-items: start;
+    gap: 24px;
+    padding: 40px var(--page-gutter);
+  }
+
+  /* Åbningstider og sprog */
+
+  .header-info {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .opening-hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .language-switch {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 2px;
+  }
+
+  .language-switch :global(.arrow) {
+    filter: drop-shadow(0 0 0.4px currentColor);
+  }
+  .language-switch a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Logo */
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.5vw, 40px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* Desktopnavigation */
+  /* Desktopnavigation */
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 2.5vw, 40px);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .desktop-nav a:not(.icon-link)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .desktop-nav a:not(.icon-link):hover::after {
+    transform: scaleX(0);
+  }
+
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    text-decoration: none;
+  }
+
+  .desktop-nav .icon-link {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .desktop-nav a::after {
+      transition: none;
+    }
+  }
+  /* Mobilnavigation */
+
+  .mobile-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 1px;
+    height: 19px;
+    background: currentColor;
+  }
+
+  /* Mobilmenu */
+
+  #site-menu {
+    padding: 32px var(--page-gutter);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  #site-menu[hidden] {
+    display: none;
+  }
+
+  #site-menu a {
+    display: block;
+    padding: 12px 0;
+    font-size: 20px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Tilgængelighed */
+
+  .site-header a:focus-visible,
+  .site-header button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Tablet og mobil */
+
+  @media (max-width: 1023px) {
+    .header-inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 20px var(--page-gutter);
+    }
+
+    .header-info,
+    .desktop-nav {
+      display: none;
+    }
+
+    .logo {
+      font-size: 24px;
+    }
+
+    .mobile-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0;
+    }
+  }
+
+  /* Små mobilskærme */
+
+  @media (max-width: 374px) {
+    .header-inner {
+      gap: 4px;
+    }
+
+    .logo {
+      font-size: 20px;
+    }
+  }
+
+  /* Mobilmenu må ikke vises på desktop */
+
+  @media (min-width: 1024px) {
+    #site-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+
+  const desktopBreakpoint = window.matchMedia("(min-width: 1024px)");
+
+  function setMenu(open: boolean) {
+    if (!menuToggle || !menu) return;
+
+    menu.hidden = !open;
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute("aria-label", open ? "Luk menu" : "Åbn menu");
+  }
+
+  menuToggle?.addEventListener("click", () => {
+    setMenu(menu?.hidden === true);
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu && !menu.hidden) {
+      setMenu(false);
+      menuToggle?.focus();
+    }
+  });
+
+  desktopBreakpoint.addEventListener("change", (event) => {
+    if (event.matches) {
+      setMenu(false);
+    }
+  });
+</script>
