@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout title="Børnehuset – Louisiana">
+  <main class="p-8 md:p-16">
+    <h1 class="text-4xl md:text-6xl font-bold">Børnehuset</h1>
+
+    <p class="mt-4 text-lg">Mit eksamensprojekt er i gang!</p>
+
+    <div class="mt-6 flex flex-wrap gap-4">
+      <Button label="Læs mere" />
+      <Button label="Se aktiviteter" />
+      <Button label="Planlæg dit besøg" />
+    </div>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Test af billede</h2>
+
+      <img src="/images/louisiana_09.webp" alt="Testbillede fra Louisiana" class="mt-4 w-full max-w-2xl rounded-lg" />
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Test af video</h2>
+
+      <video controls playsinline preload="metadata" class="mt-4 w-full max-w-2xl rounded-lg">
+        <source src="/videos/motion.mp4" type="video/mp4" />
+        Din browser understøtter ikke videoafspilning.
+      </video>
+    </section>
+  </main>
+</BaseLayout>

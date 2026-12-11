@@ -1,0 +1,16 @@
+
+# Installerede pakker
+node_modules/
+
+# Automatisk genererede filer
+dist/
+.astro/
+.netlify/
+
+# Miljøvariabler
+.env
+.env.*
+!.env.example
+
+# Mac-systemfiler
+.DS_Store
