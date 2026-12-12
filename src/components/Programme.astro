@@ -1,12 +1,10 @@
 ---
 import { supabase } from "../lib/supabase";
 
-// Henter arrangementer fra Supabase
 const { data, error } = await supabase.from("events").select("*").order("event_date", { ascending: true }).order("start_time", { ascending: true });
 
 const events = data ?? [];
 
-// Formaterer dato på dansk
 function formatDate(date: string) {
   const formatted = new Date(`${date}T12:00:00`).toLocaleDateString("da-DK", {
     weekday: "short",
@@ -17,14 +15,12 @@ function formatDate(date: string) {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
-// Formaterer tidspunkt
 function formatTime(time: string) {
   return time.slice(0, 5).replace(":", ".");
 }
 ---
 
 <section id="program" class="programme" aria-labelledby="programme-heading">
-  <!-- Overskrift og kalenderlink -->
   <div class="programme-intro">
     <h2 id="programme-heading">På programmet</h2>
 
@@ -33,27 +29,29 @@ function formatTime(time: string) {
     </a>
   </div>
 
-  <!-- Kalender -->
   <div class="programme-content">
     <!-- Filtre -->
     <div class="programme-filters">
-      <select aria-label="Vælg dato" disabled>
-        <option>Alle datoer</option>
+      <select id="date-filter" aria-label="Vælg dato">
+        <option value="all">Alle datoer</option>
       </select>
 
-      <select aria-label="Vælg alder" disabled>
-        <option>Alle aldre</option>
+      <select id="age-filter" aria-label="Vælg alder">
+        <option value="all">Alle aldre</option>
+        <option value="4-6">4–6 år</option>
+        <option value="7-11">7–11 år</option>
+        <option value="12-16">12–16 år</option>
       </select>
 
-      <button type="button" disabled>
+      <button type="button" class="filter-button" data-filter="family" data-label="For hele familien" aria-pressed="false">
         For hele familien
       </button>
 
-      <button type="button" disabled>
+      <button type="button" class="filter-button" data-filter="outdoor" data-label="Ude i naturen" aria-pressed="false">
         Ude i naturen
       </button>
 
-      <button type="button" disabled>
+      <button type="button" class="filter-button" data-filter="creative" data-label="Kreativ fordybelse" aria-pressed="false">
         Kreativ fordybelse
       </button>
     </div>
@@ -62,12 +60,9 @@ function formatTime(time: string) {
     <div class="programme-list">
       {error ? (
         <p>Arrangementerne kunne ikke indlæses.</p>
-      ) : events.length === 0 ? (
-        <p>Der er ingen arrangementer at vise.</p>
       ) : (
         events.map((event) => (
-          <article class="programme-event" tabindex="0">
-            <!-- Dato og tidspunkt -->
+          <article class="programme-event" tabindex="0" data-date={event.event_date} data-age-min={event.age_min ?? ""} data-age-max={event.age_max ?? ""} data-family={String(event.is_family === true)} data-outdoor={String(event.is_outdoor === true)} data-creative={String(event.is_creative === true)} hidden>
             <div class="event-meta">
               {event.event_date && <time datetime={event.event_date}>{formatDate(event.event_date)}</time>}
 
@@ -77,28 +72,19 @@ function formatTime(time: string) {
               </p>
             </div>
 
-            <!-- Titel og beskrivelse -->
             <div class="event-content">
               <h3>{event.title}</h3>
               <p>{event.description}</p>
             </div>
 
-            <!-- Tags -->
             <div class="event-tags">
               {event.age_min != null && event.age_max != null && (
                 <span class="event-age">
                   {event.age_min}–{event.age_max} år
                 </span>
               )}
-
-              {event.is_family && <span class="event-category">For hele familien</span>}
-
-              {event.is_outdoor && <span class="event-category">Ude i naturen</span>}
-
-              {event.is_creative && <span class="event-category">Kreativ fordybelse</span>}
             </div>
 
-            <!-- Arrangementsbillede -->
             {event.image_url && (
               <div class="event-media">
                 <img src={event.image_url} alt={event.image_alt ?? ""} loading="lazy" decoding="async" />
@@ -108,11 +94,143 @@ function formatTime(time: string) {
         ))
       )}
     </div>
+
+    {!error && (
+      <p class="no-events" role="status" hidden>
+        Ingen arrangementer matcher dine valg.
+      </p>
+    )}
+
+    <span class="sr-only" id="programme-status" aria-live="polite"></span>
   </div>
 </section>
 
+<script>
+  const programme = document.querySelector("#program");
+
+  if (programme) {
+    const dateFilter = programme.querySelector<HTMLSelectElement>("#date-filter");
+
+    const ageFilter = programme.querySelector<HTMLSelectElement>("#age-filter");
+
+    const filterButtons = Array.from(programme.querySelectorAll<HTMLButtonElement>(".filter-button"));
+
+    const events = Array.from(programme.querySelectorAll<HTMLElement>(".programme-event"));
+
+    const noEvents = programme.querySelector<HTMLElement>(".no-events");
+
+    const status = programme.querySelector<HTMLElement>("#programme-status");
+
+    // Dags dato i dansk tidszone
+    const today = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Europe/Copenhagen",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+
+    // Find kommende arrangementer
+    const upcomingEvents = events.filter((event) => {
+      const date = event.dataset.date ?? "";
+      return date !== "" && date >= today;
+    });
+
+    // Find datoerne for de næste tre arrangementer
+    const upcomingDates = [...new Set(upcomingEvents.slice(0, 3).map((event) => event.dataset.date ?? ""))];
+
+    // Opret datovælgerens muligheder
+    upcomingDates.forEach((date) => {
+      const option = document.createElement("option");
+
+      option.value = date;
+
+      option.textContent = new Date(`${date}T12:00:00`).toLocaleDateString("da-DK", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      });
+
+      dateFilter?.appendChild(option);
+    });
+
+    function filterEvents() {
+      const selectedDate = dateFilter?.value ?? "all";
+      const selectedAge = ageFilter?.value ?? "all";
+
+      const activeFilters = filterButtons
+        .filter((button) => {
+          return button.getAttribute("aria-pressed") === "true";
+        })
+        .map((button) => button.dataset.filter ?? "");
+
+      const matchingEvents = upcomingEvents.filter((event) => {
+        // Datofilter
+        const matchesDate = selectedDate === "all" || event.dataset.date === selectedDate;
+
+        // Aldersfilter
+        let matchesAge = true;
+
+        if (selectedAge !== "all") {
+          const [selectedMin, selectedMax] = selectedAge.split("-").map(Number);
+
+          const eventMin = Number(event.dataset.ageMin);
+          const eventMax = Number(event.dataset.ageMax);
+
+          matchesAge = Boolean(event.dataset.ageMin) && Boolean(event.dataset.ageMax) && eventMin <= selectedMax && eventMax >= selectedMin;
+        }
+
+        // Oplevelsesfiltre
+        const matchesCategory =
+          activeFilters.length === 0 ||
+          activeFilters.some((filter) => {
+            return event.dataset[filter] === "true";
+          });
+
+        return matchesDate && matchesAge && matchesCategory;
+      });
+
+      // Vis maksimalt tre matchende arrangementer
+      const visibleEvents = matchingEvents.slice(0, 3);
+
+      events.forEach((event) => {
+        event.hidden = !visibleEvents.includes(event);
+        event.classList.remove("last-visible");
+      });
+
+      // Nederste streg ved sidste synlige arrangement
+      visibleEvents.at(-1)?.classList.add("last-visible");
+
+      // Besked ved ingen resultater
+      if (noEvents) {
+        noEvents.hidden = visibleEvents.length !== 0;
+      }
+
+      if (status) {
+        status.textContent = `${visibleEvents.length} arrangementer vises`;
+      }
+    }
+
+    // Datofilter og aldersfilter
+    dateFilter?.addEventListener("change", filterEvents);
+    ageFilter?.addEventListener("change", filterEvents);
+
+    // Aktiver og deaktiver oplevelsesfiltre
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const isActive = button.getAttribute("aria-pressed") === "true";
+
+        button.setAttribute("aria-pressed", String(!isActive));
+
+        filterEvents();
+      });
+    });
+
+    // Vis kommende arrangementer ved indlæsning
+    filterEvents();
+  }
+</script>
+
 <style>
-  /* Sektion */
   .programme {
     padding-top: clamp(80px, 8vw, 140px);
     padding-bottom: clamp(80px, 8vw, 140px);
@@ -121,7 +239,6 @@ function formatTime(time: string) {
     font-family: var(--font-body);
   }
 
-  /* Overskrift */
   .programme-intro {
     margin-left: 25%;
     margin-right: 12.5%;
@@ -136,7 +253,6 @@ function formatTime(time: string) {
     text-transform: uppercase;
   }
 
-  /* Kalenderlink */
   .programme-link {
     display: inline-block;
     font-size: clamp(18px, 1.5vw, 24px);
@@ -145,42 +261,107 @@ function formatTime(time: string) {
     text-underline-offset: 4px;
   }
 
-  /* Kalenderens placering */
   .programme-content {
     margin: 64px 12.5% 0;
   }
 
-  /* Filtre */
+  /* ========================================
+      FILTRE
+      ======================================== */
+
   .programme-filters {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px 24px;
+    gap: 16px 32px;
     margin-bottom: 32px;
     font-size: 16px;
   }
 
-  .programme-filters button,
   .programme-filters select {
-    padding: 0;
-    border: 0;
+    padding: 4px 16px 4px 0;
+    border: none;
+    border-radius: 0;
     background: transparent;
     font: inherit;
+    letter-spacing: var(--tracking-body);
     color: #777;
+    cursor: pointer;
   }
 
-  /* Arrangementer */
+  #date-filter {
+    width: 150px;
+  }
+
+  #age-filter {
+    width: 120px;
+  }
+
+  .programme-filters select:has(option:checked:not([value="all"])) {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .filter-button {
+    display: inline-grid;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 400;
+    letter-spacing: var(--tracking-body);
+    color: #777;
+    cursor: pointer;
+    text-decoration: none;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  .filter-button::after {
+    content: attr(data-label);
+    font-weight: 700;
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .filter-button[aria-pressed="true"] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) {
+    .filter-button:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .programme-filters select:hover {
+      color: var(--color-text);
+    }
+  }
+  /* ========================================
+            ARRANGEMENTER
+            ======================================== */
+
   .programme-event {
     position: relative;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: start;
-    min-height: 180px;
+    min-height: 0;
     padding: 32px 0;
     border-top: 1px solid var(--color-text);
   }
 
-  .programme-event:last-child {
+  .programme-event[hidden],
+  .no-events[hidden] {
+    display: none;
+  }
+
+  .programme-event.last-visible {
     border-bottom: 1px solid var(--color-text);
   }
 
@@ -189,7 +370,6 @@ function formatTime(time: string) {
     outline-offset: 4px;
   }
 
-  /* Dato og tidspunkt */
   .event-meta {
     grid-column: 1;
     grid-row: 1;
@@ -202,7 +382,6 @@ function formatTime(time: string) {
     margin: 0;
   }
 
-  /* Titel og beskrivelse */
   .event-content {
     grid-column: 2 / 5;
     grid-row: 1;
@@ -223,18 +402,14 @@ function formatTime(time: string) {
     line-height: 1.7;
   }
 
-  /* Tags */
   .event-tags {
     grid-column: 5 / 7;
     grid-row: 1;
     display: flex;
-    flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 8px 12px;
   }
 
-  /* Aldersmarkering */
   .event-age {
     display: inline-block;
     padding: 3px 8px;
@@ -245,13 +420,6 @@ function formatTime(time: string) {
     white-space: nowrap;
   }
 
-  /* Oplevelsestags */
-  .event-category {
-    font-size: 14px;
-    color: #777;
-  }
-
-  /* Arrangementsbillede */
   .event-media {
     grid-column: 5 / 7;
     grid-row: 1;
@@ -267,9 +435,29 @@ function formatTime(time: string) {
     object-fit: cover;
   }
 
-  /* Desktop – billeder vises ved hover */
+  .no-events {
+    padding: 32px 0;
+    border-top: 1px solid var(--color-text);
+    border-bottom: 1px solid var(--color-text);
+    font-size: 16px;
+  }
+
+  /* ========================================
+            DESKTOP – HOVER
+            ======================================== */
+
   @media (min-width: 1024px) and (hover: hover) {
     .event-media {
+      position: absolute;
+      grid-column: auto;
+      grid-row: auto;
+      top: 50%;
+      right: -4vw;
+      width: clamp(280px, 28vw, 460px);
+      margin: 0;
+      padding: 0;
+      transform: translateY(-50%);
+      z-index: 10;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -279,14 +467,22 @@ function formatTime(time: string) {
     }
 
     .programme-event:hover .event-media,
-    .programme-event:focus-within .event-media {
+    .programme-event:focus-visible .event-media {
       opacity: 1;
       visibility: visible;
     }
+
+    .programme-event:hover,
+    .programme-event:focus-visible {
+      z-index: 20;
+    }
   }
 
-  /* Tablet */
-  @media (max-width: 1023px) {
+  /* ========================================
+            TABLET
+            ======================================== */
+
+  @media (max-width: 1023px), (hover: none) {
     .programme {
       padding-top: 64px;
       padding-bottom: 64px;
@@ -331,7 +527,10 @@ function formatTime(time: string) {
     }
   }
 
-  /* Mobil */
+  /* ========================================
+            MOBIL
+            ======================================== */
+
   @media (max-width: 767px) {
     .programme {
       padding-top: 48px;
@@ -347,7 +546,7 @@ function formatTime(time: string) {
     }
 
     .programme-filters {
-      gap: 16px 20px;
+      gap: 10px;
       margin-bottom: 24px;
       font-size: 14px;
     }
@@ -389,9 +588,9 @@ function formatTime(time: string) {
     }
   }
 
-  /* Reduceret bevægelse */
   @media (prefers-reduced-motion: reduce) {
-    .event-media {
+    .event-media,
+    .filter-button {
       transition: none;
     }
   }
