@@ -123,6 +123,8 @@
 
   /* Understregning ved hover */
 
+  /* Understregning ved hover */
+
   .practical-link-title::after {
     content: "";
     position: absolute;
@@ -131,19 +133,13 @@
     width: 100%;
     height: 1px;
     background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
+    transform: scaleX(1);
+    transform-origin: right;
     transition: transform 500ms ease-in-out;
   }
 
-  .practical-links a:hover .practical-link-title::after,
-  .practical-links a:focus-visible .practical-link-title::after {
-    transform: scaleX(1);
-  }
-
-  .practical-links a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+  .practical-links a:hover .practical-link-title::after {
+    transform: scaleX(0);
   }
 
   /* Billede */

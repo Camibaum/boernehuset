@@ -5,6 +5,12 @@ const { data, error } = await supabase.from("events").select("*").order("event_d
 
 const events = data ?? [];
 
+const ageGroups = [
+  { id: "4-6", min: 4, max: 6, label: "4–6 år" },
+  { id: "7-11", min: 7, max: 11, label: "7–11 år" },
+  { id: "12-16", min: 12, max: 16, label: "12–16 år" },
+];
+
 function formatDate(date: string) {
   const formatted = new Date(`${date}T12:00:00`).toLocaleDateString("da-DK", {
     weekday: "short",
@@ -37,24 +43,18 @@ function formatTime(time: string) {
         <option value="all">Alle datoer</option>
       </select>
 
-      <select id="age-filter" aria-label="Vælg alder">
-        <option value="all">Alle aldre</option>
-        <option value="4-6">4–6 år</option>
-        <option value="7-11">7–11 år</option>
-        <option value="12-16">12–16 år</option>
+      <select id="activity-filter" aria-label="Vælg aktivitetstype">
+        <option value="all">Alle aktiviteter</option>
+        <option value="immersion">Fordybelse</option>
+        <option value="movement">Bevægelse</option>
+        <option value="sensory">Sansning</option>
       </select>
 
-      <button type="button" class="filter-button" data-filter="immersion" data-label="Fordybelse" aria-pressed="false">
-        Fordybelse
-      </button>
-
-      <button type="button" class="filter-button" data-filter="movement" data-label="Bevægelse" aria-pressed="false">
-        Bevægelse
-      </button>
-
-      <button type="button" class="filter-button" data-filter="sensory" data-label="Sansning" aria-pressed="false">
-        Sansning
-      </button>
+      {ageGroups.map((group) => (
+        <button type="button" class="filter-button" data-filter={group.id} data-label={group.label} aria-pressed="false">
+          {group.label}
+        </button>
+      ))}
     </div>
 
     <!-- Arrangementer -->
@@ -80,11 +80,13 @@ function formatTime(time: string) {
             </div>
 
             <div class="event-tags">
-              {event.is_immersion === true && <span class="event-category immersion">Fordybelse</span>}
-
-              {event.is_movement === true && <span class="event-category movement">Bevægelse</span>}
-
-              {event.is_sensory === true && <span class="event-category sensory">Sansning</span>}
+              {ageGroups
+                .filter((group) => event.age_min != null && event.age_max != null && Number(event.age_min) <= group.max && Number(event.age_max) >= group.min)
+                .map((group) => (
+                  <span class={`event-category age-${group.id}`} title={`Anbefalet alder: ${event.age_min}–${event.age_max} år`}>
+                    {Math.max(Number(event.age_min), group.min) === Math.min(Number(event.age_max), group.max) ? `${Math.max(Number(event.age_min), group.min)} år` : `${Math.max(Number(event.age_min), group.min)}–${Math.min(Number(event.age_max), group.max)} år`}
+                  </span>
+                ))}
             </div>
 
             {event.image_url && (
@@ -119,7 +121,7 @@ function formatTime(time: string) {
   if (programme) {
     const dateFilter = programme.querySelector<HTMLSelectElement>("#date-filter");
 
-    const ageFilter = programme.querySelector<HTMLSelectElement>("#age-filter");
+    const activityFilter = programme.querySelector<HTMLSelectElement>("#activity-filter");
 
     const filterButtons = Array.from(programme.querySelectorAll<HTMLButtonElement>(".filter-button"));
 
@@ -167,7 +169,7 @@ function formatTime(time: string) {
 
     function filterEvents() {
       const selectedDate = dateFilter?.value ?? "all";
-      const selectedAge = ageFilter?.value ?? "all";
+      const selectedActivity = activityFilter?.value ?? "all";
 
       const activeFilters = filterButtons
         .filter((button) => {
@@ -180,26 +182,20 @@ function formatTime(time: string) {
 
         const matchesDate = selectedDate === "all" || event.dataset.date === selectedDate;
 
-        // Aldersfilter
-
-        let matchesAge = true;
-
-        if (selectedAge !== "all") {
-          const [selectedMin, selectedMax] = selectedAge.split("-").map(Number);
-
-          const eventMin = Number(event.dataset.ageMin);
-          const eventMax = Number(event.dataset.ageMax);
-
-          matchesAge = Boolean(event.dataset.ageMin) && Boolean(event.dataset.ageMax) && eventMin <= selectedMax && eventMax >= selectedMin;
-        }
-
-        // Oplevelsesfiltre
-
-        const matchesCategory =
+        // Aldersfilter – match den valgte aldersgruppe
+        const eventMin = Number(event.dataset.ageMin);
+        const eventMax = Number(event.dataset.ageMax);
+        const matchesAge =
           activeFilters.length === 0 ||
-          activeFilters.some((filter) => {
-            return event.dataset[filter] === "true";
-          });
+          (Boolean(event.dataset.ageMin) &&
+            Boolean(event.dataset.ageMax) &&
+            activeFilters.some((filter) => {
+              const [min, max] = filter.split("-").map(Number);
+              return eventMin <= max && eventMax >= min;
+            }));
+
+        // Aktivitetstype
+        const matchesCategory = selectedActivity === "all" || event.dataset[selectedActivity] === "true";
 
         return matchesDate && matchesAge && matchesCategory;
       });
@@ -228,16 +224,20 @@ function formatTime(time: string) {
       }
     }
 
-    // Datofilter og aldersfilter
+    // Datofilter og aktivitetstype
 
     dateFilter?.addEventListener("change", filterEvents);
-    ageFilter?.addEventListener("change", filterEvents);
+    activityFilter?.addEventListener("change", filterEvents);
 
-    // Aktiver og deaktiver oplevelsesfiltre
+    // Vælg højst én aldersgruppe ad gangen
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const isActive = button.getAttribute("aria-pressed") === "true";
+
+        filterButtons.forEach((filterButton) => {
+          filterButton.setAttribute("aria-pressed", "false");
+        });
 
         button.setAttribute("aria-pressed", String(!isActive));
 
@@ -341,8 +341,8 @@ function formatTime(time: string) {
     width: 110px;
   }
 
-  #age-filter {
-    width: 100px;
+  #activity-filter {
+    width: 160px;
   }
 
   .programme-filters select:has(option:checked:not([value="all"])) {
@@ -461,7 +461,7 @@ function formatTime(time: string) {
     align-items: center;
   }
 
-  /* Farver til aktivitetskategorier */
+  /* Farver til aldersgrupper */
 
   .event-category {
     display: inline-block;
@@ -472,18 +472,15 @@ function formatTime(time: string) {
     white-space: nowrap;
   }
 
-  .immersion,
-  .filter-button[data-filter="immersion"][aria-pressed="true"] {
+  .age-4-6 {
     background: #afe0e6;
   }
 
-  .movement,
-  .filter-button[data-filter="movement"][aria-pressed="true"] {
+  .age-7-11 {
     background: #ed9a2f;
   }
 
-  .sensory,
-  .filter-button[data-filter="sensory"][aria-pressed="true"] {
+  .age-12-16 {
     background: #cbb631;
   }
 
@@ -641,7 +638,7 @@ function formatTime(time: string) {
     }
 
     #date-filter,
-    #age-filter {
+    #activity-filter {
       width: auto;
       max-width: 100%;
       padding: 4px 8px 4px 0;
@@ -657,7 +654,7 @@ function formatTime(time: string) {
       margin-top: -12px;
     }
 
-    /* Venstrestillede oplevelsesfiltre */
+    /* Venstrestillede aldersfiltre */
 
     .filter-button {
       order: 2;
@@ -714,7 +711,7 @@ function formatTime(time: string) {
       line-height: 1.6;
     }
 
-    /* Aktivitetstags */
+    /* Alderstags */
 
     .event-tags {
       grid-column: 2;
