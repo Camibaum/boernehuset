@@ -46,6 +46,8 @@ const activities = [
 ---
 
 <section id="udforsk" class="explore" aria-labelledby="explore-heading">
+  <!-- Introduktion -->
+
   <div class="explore-intro">
     <h2 id="explore-heading">Udforsk Børnehuset</h2>
 
@@ -59,10 +61,11 @@ const activities = [
       </p>
     </div>
   </div>
+
   <!-- Interaktiv aktivitetsvisning -->
 
   <div class="explore-interactive">
-    <!-- Aktivitetsbilleder -->
+    <!-- Aktivitetsbilleder på desktop -->
 
     <div class="explore-images">
       {activities.map((activity, index) => (
@@ -73,13 +76,27 @@ const activities = [
     <!-- Aktivitetsnavigation -->
 
     <div class="explore-navigation">
+      <!-- Overskrift på mobil -->
+
       {activities.map((activity, index) => (
         <div class:list={["explore-item", { "is-active": index === 0 }]} data-index={index}>
           <button type="button" class="explore-trigger" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`explore-details-${index}`}>
-            {activity.title}
+            <span>{activity.title}</span>
+
+            <!-- Navigationspil på mobil -->
+
+            <svg class="explore-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2V22M3 13L12 22L21 13" stroke="currentColor" stroke-width="1" />
+            </svg>
           </button>
 
+          <!-- Aktivitetsbeskrivelse -->
+
           <div class="explore-details" id={`explore-details-${index}`} hidden={index !== 0}>
+            <!-- Aktivitetsbillede på mobil -->
+
+            <img class="explore-mobile-image" src={activity.image} alt={activity.alt} loading="lazy" decoding="async" />
+
             <p class="explore-description">{activity.description}</p>
 
             {activity.floor && <p class="explore-floor">Sted: {activity.floor}</p>}
@@ -177,6 +194,7 @@ const activities = [
     flex-direction: column;
     gap: clamp(16px, 1.5vw, 24px);
   }
+
   .explore-item {
     cursor: pointer;
   }
@@ -189,7 +207,6 @@ const activities = [
 
   .explore-trigger {
     width: 100%;
-
     display: block;
     padding: 0;
     border: 0;
@@ -210,6 +227,7 @@ const activities = [
     color: var(--color-text);
     cursor: pointer;
   }
+
   .explore-trigger:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
@@ -237,6 +255,13 @@ const activities = [
     color: var(--color-text);
   }
 
+  /* Elementer til mobilversion */
+
+  .explore-mobile-image,
+  .explore-arrow {
+    display: none;
+  }
+
   /* Tablet og mobil */
 
   @media (max-width: 1023px) {
@@ -253,6 +278,8 @@ const activities = [
     }
   }
 
+  /* Mobil */
+
   @media (max-width: 767px) {
     .explore {
       padding-top: 48px;
@@ -261,9 +288,80 @@ const activities = [
     .explore-intro h2 {
       margin-bottom: 24px;
     }
+
+    /* Interaktiv aktivitetsvisning */
+
+    .explore-interactive {
+      display: block;
+      margin: 48px var(--page-gutter) 0;
+    }
+
+    .explore-images {
+      display: none;
+    }
+
+    /* Aktivitetsnavigation */
+
+    .explore-navigation {
+      padding-top: 0;
+      gap: 0;
+    }
+
+    .explore-item {
+      border-top: 1px solid #a6a6a6;
+    }
+
+    /* Aktivitetstitler */
+
+    .explore-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding: 12px 0;
+      font-size: 18px;
+      font-weight: 400;
+      text-decoration: none;
+      color: var(--color-text);
+    }
+
+    /* Navigationspil */
+
+    .explore-arrow {
+      display: block;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      transition: transform 300ms ease-in-out;
+    }
+
+    .explore-item.is-active .explore-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Aktivitetsbeskrivelser */
+
+    .explore-details {
+      margin-top: 12px;
+      padding-bottom: 24px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .explore-mobile-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.54 / 1;
+      object-fit: cover;
+      margin-bottom: 24px;
+    }
+
+    .explore-floor {
+      margin: 16px 0 0;
+    }
   }
 </style>
-
 <script>
   const explore = document.querySelector("#udforsk");
 
@@ -271,10 +369,13 @@ const activities = [
     const items = explore.querySelectorAll(".explore-item");
     const images = explore.querySelectorAll(".explore-image");
     const triggers = explore.querySelectorAll(".explore-trigger");
-    const navigation = explore.querySelector(".explore-navigation");
+
+    let currentIndex = 0;
 
     // Skift aktiv aktivitet
     function activateActivity(activeIndex: number) {
+      currentIndex = activeIndex;
+
       items.forEach((item, index) => {
         const isActive = index === activeIndex;
 
@@ -295,34 +396,28 @@ const activities = [
       // Skift aktivt billede
       images.forEach((image, index) => {
         image.classList.toggle("is-active", index === activeIndex);
+        image.setAttribute("aria-hidden", String(index !== activeIndex));
       });
     }
-    // Vend tilbage til standardaktiviteten
-    navigation?.addEventListener("mouseleave", () => {
-      if (window.matchMedia("(hover: hover)").matches && !navigation.contains(document.activeElement)) {
-        activateActivity(0);
-      }
-    });
 
-    // Interaktion med mus, touch og tastatur
-    // Interaktion med mus
-    items.forEach((item, index) => {
-      item.addEventListener("mouseenter", () => {
-        if (window.matchMedia("(hover: hover)").matches) {
+    // Interaktion med klik, touch og tastatur
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener("click", () => {
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+        if (isMobile && currentIndex === index) {
+          activateActivity(-1);
+        } else {
           activateActivity(index);
         }
       });
     });
 
-    // Interaktion med touch og tastatur
-    triggers.forEach((trigger, index) => {
-      trigger.addEventListener("click", () => {
-        activateActivity(index);
-      });
-
-      trigger.addEventListener("focus", () => {
-        activateActivity(index);
-      });
+    // Gendan en aktiv aktivitet ved skift til desktop
+    window.matchMedia("(max-width: 767px)").addEventListener("change", (event) => {
+      if (!event.matches && currentIndex === -1) {
+        activateActivity(0);
+      }
     });
   }
 </script>
