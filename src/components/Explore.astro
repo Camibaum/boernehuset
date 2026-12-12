@@ -4,42 +4,42 @@ const activities = [
     title: "Læserummet",
     image: "/images/explore-1.webp",
     alt: "Et barn læser Lille Louisiana",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Maduko Teater",
     image: "/images/explore-2.webp",
     alt: "Børn i Maduko Teater",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Byg med Lego",
     image: "/images/explore-3.webp",
     alt: "Kreativ aktivitet med Lego",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Malerværkstedet",
     image: "/images/explore-4.webp",
     alt: "Malerværkstedet i Børnehuset",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Børnecaféen",
     image: "/images/explore-5.webp",
     alt: "Børnecaféen på Louisiana",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Skulpturhaven & Sølunden",
     image: "/images/explore-6.webp",
     alt: "De grønne omgivelser ved Louisiana",
-    floor: "Stueetagen",
+
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
 ];
@@ -98,8 +98,6 @@ const activities = [
             <img class="explore-mobile-image" src={activity.image} alt={activity.alt} loading="lazy" decoding="async" />
 
             <p class="explore-description">{activity.description}</p>
-
-            {activity.floor && <p class="explore-floor">Sted: {activity.floor}</p>}
           </div>
         </div>
       ))}
@@ -188,10 +186,12 @@ const activities = [
   /* Aktivitetsnavigation */
 
   .explore-navigation {
-    padding-top: clamp(40px, 5.5vw, 100px);
+    padding-top: clamp(16px, 2vw, 32px);
     grid-column: 3;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    align-self: start;
     gap: clamp(16px, 1.5vw, 24px);
   }
 
@@ -261,7 +261,6 @@ const activities = [
   .explore-arrow {
     display: none;
   }
-
   /* Tablet og mobil */
 
   @media (max-width: 1023px) {
@@ -333,11 +332,15 @@ const activities = [
       flex-shrink: 0;
       width: 24px;
       height: 24px;
-      transition: transform 300ms ease-in-out;
+      color: #999999;
+      transition:
+        transform 300ms ease-in-out,
+        color 300ms ease-in-out;
     }
 
     .explore-item.is-active .explore-arrow {
       transform: rotate(180deg);
+      color: var(--color-text);
     }
 
     /* Aktivitetsbeskrivelser */
@@ -400,8 +403,26 @@ const activities = [
       });
     }
 
-    // Interaktion med klik, touch og tastatur
+    // Interaktion med hover, klik, touch og tastatur
+    const desktopHover = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+
     triggers.forEach((trigger, index) => {
+      // Hover på desktop med forsinkelse
+      let hoverTimeout: ReturnType<typeof setTimeout>;
+
+      trigger.addEventListener("mouseenter", () => {
+        if (desktopHover.matches && currentIndex !== index) {
+          hoverTimeout = setTimeout(() => {
+            activateActivity(index);
+          }, 200);
+        }
+      });
+
+      trigger.addEventListener("mouseleave", () => {
+        clearTimeout(hoverTimeout);
+      });
+
+      // Klik på mobil, touch og tastatur
       trigger.addEventListener("click", () => {
         const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
