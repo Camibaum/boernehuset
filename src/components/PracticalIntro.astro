@@ -1,0 +1,282 @@
+<section class="practical-intro" aria-labelledby="practical-heading">
+  <div class="practical-heading">
+    <a class="back-link" href="/" aria-label="Tilbage til Børnehuset">
+      <svg width="48" height="44" viewBox="0 0 48 44" fill="none" aria-hidden="true">
+        <path d="M47 22H2M2 22L22 2M2 22L22 42" stroke="currentColor" stroke-width="1" />
+      </svg>
+    </a>
+
+    <h1 id="practical-heading">
+      Praktisk info &amp; hjælp
+      <br />
+      for familier
+    </h1>
+  </div>
+
+  <div class="practical-image">
+    <img src="/images/new-site-1.jpg" alt="Louisianas indgangsparti med skulptur og grønne facader" width="1280" height="854" fetchpriority="high" />
+  </div>
+
+  <div class="practical-content">
+    <!-- Introduktion -->
+
+    <div class="practical-description">
+      <p>Et besøg i Børnehuset skal være en god oplevelse for både børn og voksne. Her har vi samlet svar på de spørgsmål, der kan opstå før, under og efter jeres besøg.</p>
+
+      <p>Uanset om I besøger Louisiana for første gang, har små børn med eller har brug for at tage særlige hensyn, håber vi, at I her finder den information, der gør det lettere at planlægge jeres dag.</p>
+
+      <p class="practical-contact">
+        Finder I ikke svar på jeres spørgsmål, er I altid velkomne til at kontakte os på mail <a href="mailto:mail@louisiana.dk">mail@louisiana.dk</a> eller ringe på tlf. <a href="tel:+4549190719">+45 49190719</a> (telefontid: man–fre 9–15).
+      </p>
+    </div>
+
+    <!-- Praktiske genveje -->
+
+    <aside class="practical-shortcuts" aria-label="Praktiske genveje">
+      <a href="#planlaeg-dit-besoeg">
+        <span>Åbningstider og billetter</span>
+        <span class="shortcut-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+
+      <a href="#find-vej">
+        <span>Find vej til Børnehuset</span>
+        <span class="shortcut-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+
+      <a href="/#program">
+        <span>Se kommende værksteder</span>
+        <span class="shortcut-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .practical-intro {
+    padding-top: clamp(160px, 17.5vw, 260px);
+    padding-bottom: clamp(64px, 8vw, 120px);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  /* Overskrift og tilbagepil */
+
+  .practical-heading {
+    position: relative;
+    margin-bottom: clamp(48px, 6vw, 96px);
+  }
+
+  .practical-heading h1 {
+    margin: 0 8.3333% 0 25%;
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .back-link {
+    position: absolute;
+    top: 0;
+    left: 4.1667%;
+    display: inline-flex;
+    color: inherit;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .back-link:hover {
+    transform: translateX(-6px);
+  }
+
+  /* Introduktionsbillede */
+
+  .practical-image {
+    width: 83.3333%;
+    margin-left: 16.6667%;
+  }
+
+  .practical-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.35 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Grid til introduktion og genveje */
+
+  .practical-content {
+    display: grid;
+    grid-template-columns: 25% 45% 5% 21% 4%;
+    margin-top: clamp(64px, 8vw, 128px);
+  }
+
+  .practical-description {
+    grid-column: 2;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.5;
+  }
+
+  .practical-description p {
+    margin: 0;
+  }
+
+  .practical-description p + p {
+    margin-top: 20px;
+  }
+
+  .practical-description .practical-contact {
+    margin-top: 48px;
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.6;
+  }
+
+  /* Praktiske genveje */
+
+  .practical-shortcuts {
+    grid-column: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(16px, 1.4vw, 22px);
+    line-height: 1.5;
+  }
+
+  .practical-shortcuts a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .shortcut-arrow {
+    color: #777;
+    font-weight: 400;
+  }
+
+  /* Understregning og hover */
+
+  .practical-shortcuts a span:first-child,
+  .practical-contact a {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .practical-shortcuts a span:first-child::after,
+  .practical-contact a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .practical-shortcuts a:hover span:first-child::after,
+  .practical-contact a:hover::after {
+    transform: scaleX(0);
+  }
+
+  /* Tilgængelighed */
+
+  .practical-intro a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1023px) {
+    .practical-content {
+      grid-template-columns: 25% 66.6667% 8.3333%;
+      row-gap: 32px;
+    }
+
+    .practical-shortcuts {
+      grid-column: 2;
+    }
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .practical-intro {
+      padding-top: 120px;
+      padding-bottom: 64px;
+    }
+
+    .practical-heading {
+      margin-bottom: 32px;
+    }
+
+    .practical-heading h1 {
+      margin-left: 16.6667%;
+      font-size: clamp(28px, 7vw, 48px);
+    }
+
+    .back-link {
+      top: 4px;
+    }
+
+    .back-link svg {
+      width: 28px;
+      height: 26px;
+    }
+
+    .practical-image {
+      width: 91.6667%;
+      margin-left: 8.3333%;
+    }
+
+    .practical-image img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .practical-content {
+      display: block;
+      margin: 40px 8.3333% 0 16.6667%;
+    }
+
+    .practical-description {
+      font-size: 16px;
+      line-height: 1.625;
+    }
+
+    .practical-description .practical-contact {
+      margin-top: 32px;
+      font-size: 16px;
+    }
+
+    .practical-shortcuts {
+      margin-top: 32px;
+      font-size: 18px;
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-link,
+    .practical-shortcuts a span:first-child::after,
+    .practical-contact a::after {
+      transition: none;
+    }
+  }
+</style>

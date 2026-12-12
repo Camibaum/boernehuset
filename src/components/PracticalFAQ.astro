@@ -1,0 +1,491 @@
+---
+const categories = [
+  {
+    id: "planlaeg-dit-besoeg",
+    title: "Planlæg jeres besøg",
+    questions: [
+      {
+        question: "Hvilken alder henvender Børnehuset sig til?",
+        answer: "Børnehuset inviterer børn og deres voksne til at udforske kunsten sammen.",
+      },
+      {
+        question: "Hvor lang tid skal vi afsætte til besøget?",
+        answer: "Afsæt gerne god tid til både kreative aktiviteter, pauser og oplevelser på museet.",
+      },
+    ],
+  },
+  {
+    id: "billetter-og-aabningstider",
+    title: "Billetter og åbningstider",
+    questions: [
+      {
+        question: "Skal børn betale entré?",
+        answer: "Se Louisianas aktuelle billetpriser inden jeres besøg.",
+      },
+      {
+        question: "Har Børnehuset samme åbningstider som museet?",
+        answer: "Orientér jer om Børnehusets aktuelle åbningstider, inden I tager hjemmefra.",
+      },
+    ],
+  },
+  {
+    id: "find-vej",
+    title: "Find vej og parkering",
+    questions: [
+      {
+        question: "Hvordan finder vi frem til Børnehuset?",
+        answer: "I kan orientere jer på museets oversigtskort eller spørge personalet ved ankomsten.",
+      },
+      {
+        question: "Kan vi parkere ved Louisiana?",
+        answer: "Se museets praktiske information om parkering og transport.",
+      },
+    ],
+  },
+  {
+    id: "vaerksteder-og-aktiviteter",
+    title: "Værksteder og aktiviteter",
+    questions: [
+      {
+        question: "Skal vi bestille tid til værkstederne?",
+        answer: "Se informationen om den enkelte aktivitet i Børnehusets program.",
+      },
+      {
+        question: "Skal mit barn kunne tegne eller male?",
+        answer: "Børnehuset handler om at eksperimentere, være nysgerrig og udforske kunsten.",
+      },
+    ],
+  },
+  {
+    id: "smaa-boern",
+    title: "Besøg med små børn",
+    questions: [
+      {
+        question: "Kan vi besøge Børnehuset med en baby?",
+        answer: "I kan tilrettelægge besøget efter familiens tempo og behov for pauser.",
+      },
+      {
+        question: "Må vi tage barnevognen med?",
+        answer: "Spørg personalet om mulighederne for barnevogne og klapvogne.",
+      },
+    ],
+  },
+  {
+    id: "mad-og-pauser",
+    title: "Mad og pauser",
+    questions: [
+      {
+        question: "Hvor kan vi spise med vores børn?",
+        answer: "Undersøg mulighederne i Børnecaféen og museets café.",
+      },
+      {
+        question: "Må vi medbringe vores egen mad?",
+        answer: "Spørg personalet, hvor I eventuelt kan spise medbragt mad.",
+      },
+    ],
+  },
+  {
+    id: "faciliteter",
+    title: "Toiletter og faciliteter",
+    questions: [
+      {
+        question: "Hvor finder vi toiletterne?",
+        answer: "I kan finde vej ved hjælp af museets skiltning eller oversigtskort.",
+      },
+      {
+        question: "Er der mulighed for at skifte ble?",
+        answer: "Spørg personalet om placeringen af puslefaciliteter.",
+      },
+    ],
+  },
+  {
+    id: "tilgaengelighed",
+    title: "Tilgængelighed",
+    questions: [
+      {
+        question: "Kan vi besøge Børnehuset med kørestol?",
+        answer: "Kontakt Louisiana for information om adgangsforhold og tilgængelige ruter.",
+      },
+      {
+        question: "Er der mulighed for at få hjælp under besøget?",
+        answer: "I er velkomne til at kontakte museets personale.",
+      },
+    ],
+  },
+  {
+    id: "saerlige-behov",
+    title: "Særlige behov",
+    questions: [
+      {
+        question: "Hvad hvis mit barn har brug for ro?",
+        answer: "Planlæg gerne besøget med plads til pauser og tid til fordybelse.",
+      },
+      {
+        question: "Hvad hvis mit barn har et usynligt handicap?",
+        answer: "Kontakt Louisiana inden besøget, hvis I har spørgsmål om særlige hensyn.",
+      },
+    ],
+  },
+  {
+    id: "andre-spoergsmaal",
+    title: "Andre spørgsmål",
+    questions: [
+      {
+        question: "Hvad gør vi, hvis vi har glemt noget på museet?",
+        answer: "Kontakt Louisiana, hvis I har mistet eller glemt noget under besøget.",
+      },
+      {
+        question: "Hvem kan vi kontakte, hvis vi har flere spørgsmål?",
+        answer: "I kan kontakte Louisiana på mail@louisiana.dk eller telefon 49 19 07 19.",
+      },
+    ],
+  },
+];
+---
+
+<section class="practical-faq">
+  <!-- Emnenavigation -->
+
+  <nav class="faq-navigation" id="emneoversigt" aria-label="Emneoversigt">
+    <p class="navigation-label">På denne side</p>
+
+    {categories.map((category, index) => (
+      <a href={`#${category.id}`} class:list={["topic-link", { active: index === 0 }]} aria-current={index === 0 ? "location" : undefined}>
+        {category.title}
+      </a>
+    ))}
+  </nav>
+
+  <!-- Spørgsmål og svar -->
+
+  <div class="faq-content">
+    {categories.map((category) => (
+      <section class="faq-category" id={category.id}>
+        <h2>{category.title}</h2>
+
+        <div class="faq-questions">
+          {category.questions.map((item) => (
+            <details class="faq-item">
+              <summary>
+                <span>{item.question}</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+
+              <div class="faq-answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        {/* <a class="back-to-top" href="#emneoversigt">
+          Tilbage til emneoversigten
+        </a> */}
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .practical-faq {
+    display: grid;
+    grid-template-columns: 25% 8.3333% 54.1667% 12.5%;
+    align-items: start;
+    padding-top: 32px;
+    padding-bottom: clamp(80px, 10vw, 160px);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  /* Emnenavigation */
+
+  .faq-navigation {
+    grid-column: 1;
+    position: sticky;
+    top: 48px;
+    margin-left: 16.6667%;
+    padding-right: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    scroll-margin-top: 32px;
+  }
+
+  .navigation-label {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #777;
+  }
+
+  .topic-link {
+    position: relative;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .topic-link.active {
+    font-weight: 700;
+  }
+
+  /* Indhold */
+
+  .faq-content {
+    grid-column: 3;
+    min-width: 0;
+  }
+
+  .faq-category {
+    margin-bottom: clamp(64px, 8vw, 120px);
+    scroll-margin-top: 48px;
+  }
+
+  .faq-category:last-child {
+    margin-bottom: 0;
+  }
+
+  .faq-category h2 {
+    margin: 0 0 32px;
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  /* Spørgsmål */
+
+  .faq-item {
+    border-top: 1px solid #d5d3d0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid #d5d3d0;
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+    padding: 18px 0;
+    font-size: 18px;
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* .faq-item[open] summary {
+    font-weight: 700;
+  } */
+
+  /* Plus og minus */
+
+  .faq-icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .faq-icon::before {
+    width: 16px;
+    height: 1px;
+    top: 7px;
+    left: 0;
+  }
+
+  .faq-icon::after {
+    width: 1px;
+    height: 16px;
+    top: 0;
+    left: 7px;
+    transition: transform 300ms ease;
+  }
+
+  .faq-item[open] .faq-icon::after {
+    transform: scaleY(0);
+  }
+
+  /* Svar */
+
+  .faq-answer {
+    padding: 0 40px 24px 0;
+    font-size: 16px;
+    line-height: 1.625;
+  }
+
+  .faq-answer p {
+    margin: 0;
+  }
+
+  /* Tilbage til emneoversigten */
+
+  .back-to-top {
+    display: none;
+  }
+
+  /* Tastaturnavigation */
+
+  .practical-faq a:focus-visible,
+  .faq-item summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Smooth scroll */
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1023px) {
+    .practical-faq {
+      grid-template-columns: 33.3333% 8.3333% 50% 8.3333%;
+    }
+
+    .topic-link {
+      font-size: 16px;
+    }
+
+    .faq-item summary {
+      font-size: 16px;
+    }
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .practical-faq {
+      display: block;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+      padding-top: 0;
+      padding-bottom: 80px;
+    }
+
+    .faq-navigation {
+      position: static;
+      margin: 0 0 64px;
+      padding: 0;
+      gap: 0;
+    }
+
+    .navigation-label {
+      margin-bottom: 12px;
+    }
+
+    .topic-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .faq-category {
+      margin-bottom: 64px;
+      scroll-margin-top: 24px;
+    }
+
+    .faq-category h2 {
+      font-size: 26px;
+      margin-bottom: 24px;
+    }
+
+    .faq-item summary {
+      min-height: 56px;
+      padding: 16px 0;
+      font-size: 16px;
+      gap: 16px;
+    }
+
+    .faq-answer {
+      padding-right: 24px;
+      padding-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 14px;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* Reduceret bevægelse */
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    .topic-link::after,
+    .faq-icon::after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const topicLinks = document.querySelectorAll(".topic-link");
+  const categories = document.querySelectorAll(".faq-category");
+
+  // Markér det aktive tema
+
+  function setActiveCategory(id: string) {
+    topicLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === "#" + id;
+
+      link.classList.toggle("active", isActive);
+
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  // Find det aktive tema, når brugeren scroller
+
+  function updateActiveCategory() {
+    let currentCategory = "";
+
+    categories.forEach((category) => {
+      if (category.getBoundingClientRect().top <= 150) {
+        currentCategory = category.id;
+      }
+    });
+
+    if (currentCategory) {
+      setActiveCategory(currentCategory);
+    }
+  }
+
+  window.addEventListener("scroll", updateActiveCategory);
+
+  updateActiveCategory();
+</script>

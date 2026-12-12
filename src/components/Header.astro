@@ -1,8 +1,15 @@
 ---
 import Arrow from "./Arrow.astro";
+
+interface Props {
+  variant?: "dark" | "light";
+}
+
+const { variant = "dark" } = Astro.props;
+const isLight = variant === "light";
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "site-header--light": isLight }]}>
   <div class="header-inner">
     <!-- Åbningstider og sprogvalg -->
     <div class="header-info">
@@ -90,6 +97,22 @@ import Arrow from "./Arrow.astro";
     background: linear-gradient(to bottom, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 20%) 65%, transparent 100%);
   }
 
+  /* Lys header til undersider */
+
+  .site-header--light {
+    color: #000;
+    background: var(--color-background);
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  .site-header--light a {
+    color: inherit;
+  }
+
+  .site-header--light .language-switch :global(.arrow) {
+    filter: none;
+  }
   .header-inner {
     display: grid;
     grid-template-columns: 23% auto 1fr;
