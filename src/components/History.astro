@@ -1,0 +1,189 @@
+<section id="historie" class="history" aria-labelledby="history-heading">
+  <!-- Illustration -->
+
+  <div class="history-image">
+    <img src="/images/10_main.webp" alt="Illustration af Børnehuset på Louisiana med børn i de grønne omgivelser" loading="lazy" decoding="async" />
+  </div>
+
+  <!-- Børnehusets historie -->
+
+  <div class="history-content">
+    <h2 id="history-heading">Børnehusets historie</h2>
+
+    <div class="history-text">
+      <p>Helt fra begyndelsen i 1958 skulle Louisiana være i børnehøjde. “Børnene er museets fremtid,” mente grundlægger Knud W. Jensen, der indrettede et børnerum lige inden for hoveddøren på sit nye museum, så de yngste kunne føle sig særligt velkomne.</p>
+    </div>
+
+    <a class="history-link" href="https://louisiana.dk/">
+      Læs mere
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .history {
+    display: grid;
+    grid-template-columns: 41.6667% 4.1667% 41.6667% 12.5%;
+    align-items: start;
+    padding-top: clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(80px, 8vw, 140px);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  /* Illustration */
+
+  .history-image {
+    grid-column: 1;
+    overflow: hidden;
+  }
+
+  .history-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.07 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Tekstindhold */
+
+  .history-content {
+    grid-column: 3;
+    padding-top: clamp(0px, 1vw, 16px);
+    min-width: 0;
+  }
+
+  /* Overskrift */
+
+  .history-content h2 {
+    margin: 0 0 40px;
+    font-family: var(--font-heading, var(--font-body));
+    font-size: clamp(32px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  /* Brødtekst */
+
+  .history-text {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .history-text p {
+    margin: 0;
+  }
+
+  /* Tekstlink */
+
+  .history-link {
+    position: relative;
+    display: inline-block;
+    margin-top: 40px;
+    font-family: var(--font-body);
+    font-size: clamp(18px, 1.4vw, 22px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .history-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .history-link:hover::after {
+    transform: scaleX(0);
+  }
+
+  .history-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1023px) {
+    .history {
+      grid-template-columns: 45% 5% 45% 5%;
+      padding-top: 32px;
+      padding-bottom: 64px;
+    }
+
+    .history-content {
+      padding-top: 0;
+    }
+
+    .history-content h2 {
+      margin-bottom: 24px;
+    }
+
+    .history-link {
+      margin-top: 24px;
+    }
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .history {
+      display: block;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    /* Asymmetrisk billedplacering */
+
+    .history-image {
+      width: 83.3333%;
+    }
+
+    .history-image img {
+      aspect-ratio: 1.07 / 1;
+    }
+
+    /* Asymmetrisk tekstplacering */
+
+    .history-content {
+      margin: 32px 8.3333% 0 16.6667%;
+    }
+
+    .history-content h2 {
+      margin-bottom: 24px;
+      font-size: 32px;
+    }
+
+    .history-text {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .history-link {
+      margin-top: 24px;
+      font-size: 18px;
+    }
+  }
+
+  /* Reduceret bevægelse */
+
+  @media (prefers-reduced-motion: reduce) {
+    .history-link::after {
+      transition: none;
+    }
+  }
+</style>

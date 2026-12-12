@@ -187,10 +187,6 @@ const activities = [
     cursor: pointer;
   }
 
-  .explore-details {
-    cursor: default;
-  }
-
   /* Aktivitetstitler */
 
   .explore-trigger {
@@ -224,10 +220,16 @@ const activities = [
   /* Aktivitetsbeskrivelser */
 
   .explore-details {
+    box-sizing: border-box;
     margin-top: 16px;
     font-family: var(--font-body);
     font-size: clamp(14px, 1.05vw, 17px);
     line-height: 1.6;
+    cursor: default;
+  }
+
+  .explore-details[hidden] {
+    display: none;
   }
 
   .explore-description {
@@ -347,7 +349,6 @@ const activities = [
     /* Aktivitetsbeskrivelser */
 
     .explore-details {
-      box-sizing: border-box;
       margin-top: 16px;
       padding-bottom: 24px;
       font-size: 16px;
@@ -388,22 +389,37 @@ const activities = [
   if (explore) {
     const items = explore.querySelectorAll(".explore-item");
     const images = explore.querySelectorAll(".explore-image");
-    const triggers = explore.querySelectorAll(".explore-trigger");
+    const triggers = explore.querySelectorAll<HTMLButtonElement>(".explore-trigger");
 
     let currentIndex = 0;
 
     const mobile = window.matchMedia("(max-width: 767px)");
+
+    const desktopHover = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     const animations = new Map<HTMLElement, Animation>();
 
-    // Blød udfoldning og sammenfoldning på mobil
+    let hoverTimeout: ReturnType<typeof setTimeout> | undefined;
+    let pendingIndex = -1;
+
+    // Annuller ventende hover
+
+    function clearHover() {
+      clearTimeout(hoverTimeout);
+      hoverTimeout = undefined;
+      pendingIndex = -1;
+    }
+
+    // Blød udfoldning på både desktop og mobil
 
     function updateDetails(details: HTMLElement, isActive: boolean) {
       const previous = animations.get(details);
 
-      // Bevar desktopfunktionaliteten
+      // Respekter brugerens indstilling for reduceret bevægelse
 
-      if (!mobile.matches || reducedMotion.matches) {
+      if (reducedMotion.matches) {
         previous?.cancel();
         animations.delete(details);
         details.hidden = !isActive;
@@ -414,7 +430,7 @@ const activities = [
         return;
       }
 
-      // Mål indholdets aktuelle højde
+      // Mål den aktuelle højde
 
       const start = details.hidden ? 0 : details.getBoundingClientRect().height;
 
@@ -428,10 +444,16 @@ const activities = [
 
       details.hidden = false;
 
+      // Mål indholdets naturlige højde
+
       const end = details.getBoundingClientRect().height;
       const endStyle = getComputedStyle(details);
 
-      // Animér højden uden at beskære billedet vandret
+      const endMargin = endStyle.marginTop;
+      const endPadding = endStyle.paddingBottom;
+
+      // Animér kun højden og afstandene.
+      // Ingen vertikal translation af teksten.
 
       const animation = details.animate(
         [
@@ -443,8 +465,8 @@ const activities = [
           },
           {
             height: `${isActive ? end : 0}px`,
-            marginTop: isActive ? endStyle.marginTop : "0px",
-            paddingBottom: isActive ? endStyle.paddingBottom : "0px",
+            marginTop: isActive ? endMargin : "0px",
+            paddingBottom: isActive ? endPadding : "0px",
             clipPath: "inset(0 -100vw 0 -100vw)",
           },
         ],
@@ -463,6 +485,7 @@ const activities = [
         }
 
         details.hidden = !isActive;
+
         animation.cancel();
         animations.delete(details);
       };
@@ -471,6 +494,8 @@ const activities = [
     // Skift aktiv aktivitet
 
     function activateActivity(activeIndex: number) {
+      clearHover();
+
       currentIndex = activeIndex;
 
       items.forEach((item, index) => {
@@ -479,6 +504,7 @@ const activities = [
         item.classList.toggle("is-active", isActive);
 
         const details = item.querySelector<HTMLElement>(".explore-details");
+
         const trigger = item.querySelector(".explore-trigger");
 
         if (details) {
@@ -490,53 +516,113 @@ const activities = [
         }
       });
 
-      // Skift aktivt billede på desktop
+      // Bevar billedets fade på desktop
 
       images.forEach((image, index) => {
         image.classList.toggle("is-active", index === activeIndex);
+
         image.setAttribute("aria-hidden", String(index !== activeIndex));
       });
     }
 
-    // Interaktion med hover, klik, touch og tastatur
-
-    const desktopHover = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+    // Interaktion med mus, touch og tastatur
 
     triggers.forEach((trigger, index) => {
-      let hoverTimeout: ReturnType<typeof setTimeout>;
+      // Reager på musens bevægelse frem for
+      // titlernes bevægelse under animationen
 
-      // Hover på desktop med forsinkelse
-
-      trigger.addEventListener("mouseenter", () => {
-        if (desktopHover.matches && currentIndex !== index) {
-          hoverTimeout = setTimeout(() => {
-            activateActivity(index);
-          }, 200);
+      trigger.addEventListener("pointermove", (event) => {
+        if (!desktopHover.matches || event.pointerType !== "mouse") {
+          return;
         }
+
+        if (currentIndex === index) {
+          clearHover();
+          return;
+        }
+
+        if (animations.size > 0) {
+          return;
+        }
+
+        if (pendingIndex === index) {
+          return;
+        }
+
+        clearHover();
+
+        pendingIndex = index;
+
+        hoverTimeout = setTimeout(() => {
+          if (trigger.matches(":hover") && desktopHover.matches) {
+            activateActivity(index);
+          } else {
+            clearHover();
+          }
+        }, 200);
       });
 
-      trigger.addEventListener("mouseleave", () => {
-        clearTimeout(hoverTimeout);
+      trigger.addEventListener("pointerleave", () => {
+        if (pendingIndex === index) {
+          clearHover();
+        }
       });
 
       // Klik på mobil, touch og tastatur
 
       trigger.addEventListener("click", () => {
+        clearHover();
+
         if (mobile.matches && currentIndex === index) {
           activateActivity(-1);
-        } else {
+        } else if (currentIndex !== index) {
           activateActivity(index);
         }
       });
     });
 
-    // Gendan korrekt visning ved skift mellem mobil og desktop
+    // Gendan korrekt visning ved skift af skærmstørrelse
 
-    mobile.addEventListener("change", (event) => {
-      animations.forEach((animation) => animation.cancel());
+    function resetLayout() {
+      clearHover();
+
+      animations.forEach((animation) => {
+        animation.cancel();
+      });
+
       animations.clear();
 
-      activateActivity(!event.matches && currentIndex === -1 ? 0 : currentIndex);
-    });
+      if (!mobile.matches && currentIndex === -1) {
+        currentIndex = 0;
+      }
+
+      items.forEach((item, index) => {
+        const isActive = index === currentIndex;
+
+        item.classList.toggle("is-active", isActive);
+
+        const details = item.querySelector<HTMLElement>(".explore-details");
+
+        const trigger = item.querySelector(".explore-trigger");
+
+        if (details) {
+          details.hidden = !isActive;
+        }
+
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", String(isActive));
+        }
+      });
+
+      images.forEach((image, index) => {
+        image.classList.toggle("is-active", index === currentIndex);
+
+        image.setAttribute("aria-hidden", String(index !== currentIndex));
+      });
+    }
+
+    mobile.addEventListener("change", resetLayout);
+
+    reducedMotion.addEventListener("change", resetLayout);
   }
 </script>
