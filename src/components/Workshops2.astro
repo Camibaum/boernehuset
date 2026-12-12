@@ -1,0 +1,207 @@
+---
+const workshops = [
+  {
+    title: "Kreative forløb",
+    image: "/images/workshop-1.webp",
+    description: "Billedskoler, tegneskoler og kunstlab for børn og unge tager afsæt i kunsten på Louisiana. Her arbejdes med kunstnernes metoder og teknikker, og børnene udvikler deres kreative evner.",
+    subtitle: "Giv plads til fantasi, fordybelse og kreativ udvikling.",
+    linkLabel: "Mere info & booking",
+    href: "https://louisiana.dk/",
+  },
+  {
+    title: "Hold en anderledes fødselsdag",
+    image: "/images/workshop-2.webp",
+    description: "Invitér vennerne med til en fødselsdag på Louisiana, hvor I både kommer en tur rundt i udstillingerne og bagefter slår jer løs med kreative aktiviteter i Børnehuset.",
+    subtitle: "Fejr fødselsdagen med kunst, fantasi og fælles oplevelser.",
+    linkLabel: "Læs mere",
+    href: "https://louisiana.dk/",
+  },
+  {
+    title: "Kunstoplevelser for hele familien",
+    image: "/images/workshop-3.webp",
+    description: "Gå på opdagelse i museets udstillinger sammen, og skab fælles oplevelser med plads til nysgerrighed, samtale og fantasi.",
+    subtitle: "Oplev kunsten sammen på tværs af generationer.",
+    linkLabel: "Læs mere",
+    href: "https://louisiana.dk/",
+  },
+];
+---
+
+<section id="billedskole" class="workshops-alternative" aria-labelledby="workshops2-heading">
+  <h2 id="workshops2-heading">Billedskole &amp; arrangementer</h2>
+
+  <div class="workshops-grid">
+    {workshops.map((workshop) => (
+      <article class="workshop-card">
+        <div class="workshop-image">
+          <div class="workshop-image-inner">
+            <img src={workshop.image} alt="" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <h3>{workshop.title}</h3>
+        <p class="workshop-subtitle">{workshop.subtitle}</p>
+        <p>{workshop.description}</p>
+        <a href={workshop.href}>{workshop.linkLabel}</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .workshops-alternative {
+    padding-block: clamp(80px, 8vw, 140px);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  h2 {
+    margin: 0 var(--page-gutter) clamp(40px, 4vw, 64px) 25%;
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .workshops-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8.3333vw;
+    row-gap: clamp(48px, 6vw, 96px);
+    margin-inline: 16.6667% 8.3333%;
+    align-items: start;
+  }
+
+  .workshop-card {
+    min-width: 0;
+  }
+
+  .workshop-card:nth-child(even) {
+    margin-top: 8.3333vw;
+  }
+
+  .workshop-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.23;
+  }
+
+  .workshop-image-inner {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transition: width 800ms ease-in-out;
+  }
+
+  .workshop-image-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 800ms ease-in-out;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .workshop-image:hover .workshop-image-inner {
+      width: 104%;
+    }
+
+    .workshop-image:hover img {
+      transform: scale(1.015);
+    }
+  }
+
+  .workshop-card h3 {
+    margin: 30px 0 0;
+    padding: 0;
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .workshop-card p {
+    max-width: 100%;
+    margin: 30px 0 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  .workshop-card .workshop-subtitle {
+    margin-top: 10px;
+    font-weight: 700;
+    line-height: 26px;
+  }
+
+  .workshop-card a {
+    display: inline-block;
+    margin: 20px 0 0;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    text-decoration: underline;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+  }
+
+  @media (max-width: 767px) {
+    .workshops-alternative {
+      padding-block: 64px;
+    }
+
+    h2 {
+      margin: 0 var(--page-gutter) 32px;
+      font-size: clamp(28px, 7vw, 36px);
+    }
+
+    .workshops-grid {
+      grid-template-columns: minmax(0, 1fr);
+      margin-inline: var(--page-gutter);
+      gap: 48px;
+    }
+
+    .workshop-card:nth-child(even) {
+      margin-top: 8.3333vw;
+    }
+
+    .workshop-card h3 {
+      margin-top: 20px;
+      font-size: 24px;
+    }
+
+    .workshop-card p {
+      margin-top: 16px;
+    }
+
+    .workshop-card .workshop-subtitle {
+      margin-top: 8px;
+    }
+
+    .workshop-card a {
+      margin-top: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workshop-image-inner,
+    .workshop-image-inner img {
+      transition: none;
+    }
+
+    .workshop-image:hover .workshop-image-inner {
+      width: 100%;
+    }
+
+    .workshop-image:hover img {
+      transform: none;
+    }
+  }
+</style>

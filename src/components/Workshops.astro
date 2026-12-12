@@ -1,0 +1,242 @@
+---
+const workshops = [
+  {
+    title: "Kreative forløb",
+    image: "/images/workshop-1.webp",
+    description: "Billedskoler, tegneskoler og kunstlab for børn og unge tager afsæt i kunsten på Louisiana. Her arbejdes med kunstnernes metoder og teknikker, og børnene udvikler deres kreative evner.",
+    linkLabel: "Mere info & booking",
+    href: "https://louisiana.dk/",
+  },
+  {
+    title: "Hold en anderledes fødselsdag",
+    image: "/images/workshop-2.webp",
+    description: "Invitér vennerne med til en fødselsdag på Louisiana, hvor I både kommer en tur rundt i udstillingerne og bagefter slår jer løs med kreative aktiviteter i Børnehuset.",
+    linkLabel: "Læs mere",
+    href: "https://louisiana.dk/",
+  },
+  {
+    title: "Kunstoplevelser for hele familien",
+    image: "/images/workshop-3.webp",
+    description: "Gå på opdagelse i museets udstillinger sammen, og skab fælles oplevelser med plads til nysgerrighed, samtale og fantasi.",
+    linkLabel: "Læs mere",
+    href: "https://louisiana.dk/",
+  },
+];
+---
+
+<section id="billedskole" class="workshops" aria-labelledby="workshops-heading">
+  <div class="workshops-header">
+    <h2 id="workshops-heading">Billedskole & arrangementer</h2>
+    <div class="workshops-controls">
+      <button type="button" class="workshops-prev" aria-label="Forrige tilbud" aria-controls="workshops-track" disabled>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M44 24H4M24 4L4 24L24 44" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </button>
+      <button type="button" class="workshops-next" aria-label="Næste tilbud" aria-controls="workshops-track">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 24H44M24 4L44 24L24 44" stroke="currentColor" stroke-width="1" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="workshops-track" class="workshops-track" tabindex="0" role="region" aria-label="Billedskole og arrangementer – vandret liste">
+    {workshops.map((workshop) => (
+      <article class="workshop-card">
+        <img src={workshop.image} alt="" loading="lazy" decoding="async" />
+        <h3>{workshop.title}</h3>
+        <p class="workshop-description">{workshop.description}</p>
+        <a class="workshop-link" href={workshop.href}>
+          {workshop.linkLabel}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .workshops {
+    --workshop-inset: 16.6667vw;
+    --workshop-gap: 4.1667vw;
+    padding-top: clamp(80px, 8vw, 140px);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+  .workshops-header {
+    margin: 0 var(--page-gutter) 48px 25%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .workshops-header h2 {
+    margin: 0;
+    font-family: var(--font-heading, var(--font-body));
+    font-size: clamp(32px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .workshops-controls {
+    display: flex;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+  .workshops-controls button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: color 300ms ease;
+  }
+  .workshops-controls button:disabled {
+    color: #c9c9c9;
+    cursor: default;
+  }
+  .workshops-controls svg {
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+  .workshops-track {
+    display: flex;
+    gap: var(--workshop-gap);
+    padding-inline: var(--workshop-inset) var(--page-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline-start: var(--workshop-inset);
+    scrollbar-width: none;
+  }
+  .workshops-track::-webkit-scrollbar {
+    display: none;
+  }
+  .workshop-card {
+    flex: 0 0 33.3333vw;
+    min-width: 0;
+    scroll-snap-align: start;
+    transition: opacity 300ms ease;
+  }
+  .workshop-card.is-partial {
+    opacity: 0.3;
+  }
+  .workshop-card:focus-within {
+    opacity: 1;
+  }
+  .workshop-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .workshop-card h3 {
+    margin: 28px 0 6px;
+    font-family: var(--font-heading, var(--font-body));
+    font-size: clamp(20px, 2.1vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .workshop-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: inherit;
+    text-decoration: underline;
+    font-size: clamp(16px, 1.3vw, 20px);
+  }
+  .workshop-description {
+    margin: 48px 0 0;
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.6;
+  }
+  .workshops-controls button:focus-visible,
+  .workshops-track:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+  @media (max-width: 1023px) {
+    .workshops {
+      --workshop-inset: var(--page-gutter);
+      padding-top: 64px;
+    }
+    .workshops-header {
+      margin-left: var(--page-gutter);
+    }
+    .workshop-card {
+      flex-basis: 42vw;
+    }
+  }
+  @media (max-width: 767px) {
+    .workshops {
+      --workshop-inset: 16.6667vw;
+      --workshop-gap: 8.3333vw;
+      padding-top: 96px;
+    }
+    .workshops-header {
+      margin: 0 var(--page-gutter) 32px var(--workshop-inset);
+    }
+    .workshops-controls {
+      display: none;
+    }
+    .workshops-controls svg {
+      width: 24px;
+      height: 24px;
+    }
+    .workshops-header h2 {
+      font-size: clamp(22px, 6vw, 32px);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .workshop-card {
+      flex-basis: 66.6667vw;
+    }
+    .workshop-card h3 {
+      margin-top: 24px;
+      font-size: 20px;
+    }
+    .workshop-link {
+      font-size: 14px;
+    }
+    .workshop-description {
+      margin-top: 32px;
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .workshop-card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector("#billedskole");
+  const track = section?.querySelector<HTMLElement>(".workshops-track");
+  const prev = section?.querySelector<HTMLButtonElement>(".workshops-prev");
+  const next = section?.querySelector<HTMLButtonElement>(".workshops-next");
+  if (track && prev && next) {
+    const updateControls = () => {
+      const bounds = track.getBoundingClientRect();
+      track.querySelectorAll<HTMLElement>(".workshop-card").forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const fullyVisible = rect.left >= bounds.left - 2 && rect.right <= bounds.right + 2;
+        card.classList.toggle("is-partial", !fullyVisible);
+      });
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    };
+    const move = (direction: number) => {
+      const card = track.querySelector<HTMLElement>(".workshop-card");
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: reducedMotion ? "auto" : "smooth" });
+    };
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  }
+</script>
