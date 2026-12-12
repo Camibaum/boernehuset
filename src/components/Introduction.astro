@@ -47,9 +47,11 @@
     font-weight: 400;
     line-height: 1.5;
   }
+
   .intro-text p {
     margin: 0;
   }
+
   /* Praktisk information */
 
   .practical-info {
@@ -152,14 +154,50 @@
     }
   }
 
+  /* Mobil */
+
   @media (max-width: 767px) {
     .introduction {
       padding-top: 48px;
-      row-gap: 32px;
+      row-gap: 40px;
+    }
+
+    /* Asymmetrisk tekstplacering */
+
+    .intro-text,
+    .practical-info {
+      padding: 0;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
     }
 
     .intro-text {
       font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Praktisk information */
+
+    .practical-info {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .practical-text p {
+      margin-bottom: 24px;
+    }
+
+    /* Tekstlinks */
+
+    .practical-links {
+      margin-top: 32px;
+      gap: 12px;
+    }
+
+    /* Billede */
+
+    .intro-image {
+      margin-top: 16px;
     }
 
     .intro-image img {

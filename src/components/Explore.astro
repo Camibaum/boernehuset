@@ -4,42 +4,36 @@ const activities = [
     title: "Læserummet",
     image: "/images/explore-1.webp",
     alt: "Et barn læser Lille Louisiana",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Maduko Teater",
     image: "/images/explore-2.webp",
     alt: "Børn i Maduko Teater",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Byg med Lego",
     image: "/images/explore-3.webp",
     alt: "Kreativ aktivitet med Lego",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Malerværkstedet",
     image: "/images/explore-4.webp",
     alt: "Malerværkstedet i Børnehuset",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Børnecaféen",
     image: "/images/explore-5.webp",
     alt: "Børnecaféen på Louisiana",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
   {
     title: "Skulpturhaven & Sølunden",
     image: "/images/explore-6.webp",
     alt: "De grønne omgivelser ved Louisiana",
-
     description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
   },
 ];
@@ -54,11 +48,7 @@ const activities = [
     <div class="explore-text">
       <p>I Louisiana Børnehus kan børn og deres voksne udforske kunsten med hænderne først. I de åbne værksteder er der plads til at tegne, male, forme og eksperimentere med forskellige materialer, teknikker og kunstneriske udtryk.</p>
 
-      <p>Værkstederne henter inspiration fra Louisianas aktuelle udstillinger og inviterer til kreativ udfoldelse, leg og nye opdagelser.</p>
-
-      <p>
-        <strong>Alle værksteder er gratis.</strong>
-      </p>
+      <p>Børnehuset byder også på oplevelser uden for værkstederne. Her kan I fordybe jer i kunstbøger, bygge med LEGO og gå på opdagelse i husets forskellige rum. Der er plads til både leg, fordybelse og fælles oplevelser.</p>
     </div>
   </div>
 
@@ -76,8 +66,6 @@ const activities = [
     <!-- Aktivitetsnavigation -->
 
     <div class="explore-navigation">
-      <!-- Overskrift på mobil -->
-
       {activities.map((activity, index) => (
         <div class:list={["explore-item", { "is-active": index === 0 }]} data-index={index}>
           <button type="button" class="explore-trigger" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`explore-details-${index}`}>
@@ -156,7 +144,7 @@ const activities = [
     display: grid;
     grid-template-columns: 70% 2% 21% 7%;
     align-items: start;
-    margin-top: clamp(48px, 5vw, 80px);
+    margin-top: clamp(64px, 7vw, 110px);
   }
 
   /* Aktivitetsbilleder */
@@ -261,6 +249,7 @@ const activities = [
   .explore-arrow {
     display: none;
   }
+
   /* Tablet og mobil */
 
   @media (max-width: 1023px) {
@@ -284,15 +273,26 @@ const activities = [
       padding-top: 48px;
     }
 
+    /* Asymmetrisk introduktion */
+
+    .explore-intro {
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+    }
+
     .explore-intro h2 {
       margin-bottom: 24px;
+    }
+
+    .explore-text {
+      width: 100%;
     }
 
     /* Interaktiv aktivitetsvisning */
 
     .explore-interactive {
       display: block;
-      margin: 48px var(--page-gutter) 0;
+      margin: 56px 8.3333% 0 16.6667%;
     }
 
     .explore-images {
@@ -303,11 +303,11 @@ const activities = [
 
     .explore-navigation {
       padding-top: 0;
-      gap: 0;
+      gap: 12px;
     }
 
     .explore-item {
-      border-top: 1px solid #a6a6a6;
+      border: none;
     }
 
     /* Aktivitetstitler */
@@ -317,10 +317,11 @@ const activities = [
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 48px;
-      padding: 12px 0;
-      font-size: 18px;
+      min-height: 44px;
+      padding: 8px 0;
+      font-size: 22px;
       font-weight: 400;
+      line-height: 1.25;
       text-decoration: none;
       color: var(--color-text);
     }
@@ -346,15 +347,20 @@ const activities = [
     /* Aktivitetsbeskrivelser */
 
     .explore-details {
-      margin-top: 12px;
+      box-sizing: border-box;
+      margin-top: 16px;
       padding-bottom: 24px;
       font-size: 16px;
       line-height: 1.6;
     }
 
+    /* Asymmetrisk billedplacering */
+
     .explore-mobile-image {
       display: block;
-      width: 100%;
+      width: 111.1111%;
+      max-width: none;
+      margin-left: -22.2222%;
       aspect-ratio: 1.54 / 1;
       object-fit: cover;
       margin-bottom: 24px;
@@ -364,7 +370,18 @@ const activities = [
       margin: 16px 0 0;
     }
   }
+
+  /* Tilgængelighed */
+
+  @media (prefers-reduced-motion: reduce) {
+    .explore-image,
+    .explore-trigger,
+    .explore-arrow {
+      transition: none;
+    }
+  }
 </style>
+
 <script>
   const explore = document.querySelector("#udforsk");
 
@@ -375,7 +392,84 @@ const activities = [
 
     let currentIndex = 0;
 
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animations = new Map<HTMLElement, Animation>();
+
+    // Blød udfoldning og sammenfoldning på mobil
+
+    function updateDetails(details: HTMLElement, isActive: boolean) {
+      const previous = animations.get(details);
+
+      // Bevar desktopfunktionaliteten
+
+      if (!mobile.matches || reducedMotion.matches) {
+        previous?.cancel();
+        animations.delete(details);
+        details.hidden = !isActive;
+        return;
+      }
+
+      if (!previous && details.hidden === !isActive) {
+        return;
+      }
+
+      // Mål indholdets aktuelle højde
+
+      const start = details.hidden ? 0 : details.getBoundingClientRect().height;
+
+      const computed = getComputedStyle(details);
+
+      const startMargin = details.hidden ? "0px" : computed.marginTop;
+
+      const startPadding = details.hidden ? "0px" : computed.paddingBottom;
+
+      previous?.cancel();
+
+      details.hidden = false;
+
+      const end = details.getBoundingClientRect().height;
+      const endStyle = getComputedStyle(details);
+
+      // Animér højden uden at beskære billedet vandret
+
+      const animation = details.animate(
+        [
+          {
+            height: `${start}px`,
+            marginTop: startMargin,
+            paddingBottom: startPadding,
+            clipPath: "inset(0 -100vw 0 -100vw)",
+          },
+          {
+            height: `${isActive ? end : 0}px`,
+            marginTop: isActive ? endStyle.marginTop : "0px",
+            paddingBottom: isActive ? endStyle.paddingBottom : "0px",
+            clipPath: "inset(0 -100vw 0 -100vw)",
+          },
+        ],
+        {
+          duration: 400,
+          easing: "ease-in-out",
+          fill: "both",
+        },
+      );
+
+      animations.set(details, animation);
+
+      animation.onfinish = () => {
+        if (animations.get(details) !== animation) {
+          return;
+        }
+
+        details.hidden = !isActive;
+        animation.cancel();
+        animations.delete(details);
+      };
+    }
+
     // Skift aktiv aktivitet
+
     function activateActivity(activeIndex: number) {
       currentIndex = activeIndex;
 
@@ -388,7 +482,7 @@ const activities = [
         const trigger = item.querySelector(".explore-trigger");
 
         if (details) {
-          details.hidden = !isActive;
+          updateDetails(details, isActive);
         }
 
         if (trigger) {
@@ -396,7 +490,8 @@ const activities = [
         }
       });
 
-      // Skift aktivt billede
+      // Skift aktivt billede på desktop
+
       images.forEach((image, index) => {
         image.classList.toggle("is-active", index === activeIndex);
         image.setAttribute("aria-hidden", String(index !== activeIndex));
@@ -404,11 +499,13 @@ const activities = [
     }
 
     // Interaktion med hover, klik, touch og tastatur
+
     const desktopHover = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
 
     triggers.forEach((trigger, index) => {
-      // Hover på desktop med forsinkelse
       let hoverTimeout: ReturnType<typeof setTimeout>;
+
+      // Hover på desktop med forsinkelse
 
       trigger.addEventListener("mouseenter", () => {
         if (desktopHover.matches && currentIndex !== index) {
@@ -423,10 +520,9 @@ const activities = [
       });
 
       // Klik på mobil, touch og tastatur
-      trigger.addEventListener("click", () => {
-        const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-        if (isMobile && currentIndex === index) {
+      trigger.addEventListener("click", () => {
+        if (mobile.matches && currentIndex === index) {
           activateActivity(-1);
         } else {
           activateActivity(index);
@@ -434,11 +530,13 @@ const activities = [
       });
     });
 
-    // Gendan en aktiv aktivitet ved skift til desktop
-    window.matchMedia("(max-width: 767px)").addEventListener("change", (event) => {
-      if (!event.matches && currentIndex === -1) {
-        activateActivity(0);
-      }
+    // Gendan korrekt visning ved skift mellem mobil og desktop
+
+    mobile.addEventListener("change", (event) => {
+      animations.forEach((animation) => animation.cancel());
+      animations.clear();
+
+      activateActivity(!event.matches && currentIndex === -1 ? 0 : currentIndex);
     });
   }
 </script>

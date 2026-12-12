@@ -24,13 +24,14 @@ function formatTime(time: string) {
   <div class="programme-intro">
     <h2 id="programme-heading">Åbne værksteder</h2>
 
-    <a class="programme-link" href="https://louisiana.dk/kalender/">
-      Se hele kalenderen
-    </a>
+    <div class="programme-description">
+      <p>Værkstederne henter inspiration fra Louisianas aktuelle udstillinger og inviterer til kreativ udfoldelse, leg og nye opdagelser. Alle værksteder er gratis.</p>
+    </div>
   </div>
 
   <div class="programme-content">
     <!-- Filtre -->
+
     <div class="programme-filters">
       <select id="date-filter" aria-label="Vælg dato">
         <option value="all">Alle datoer</option>
@@ -57,6 +58,7 @@ function formatTime(time: string) {
     </div>
 
     <!-- Arrangementer -->
+
     <div class="programme-list">
       {error ? (
         <p>Arrangementerne kunne ikke indlæses.</p>
@@ -79,7 +81,9 @@ function formatTime(time: string) {
 
             <div class="event-tags">
               {event.is_immersion === true && <span class="event-category immersion">Fordybelse</span>}
+
               {event.is_movement === true && <span class="event-category movement">Bevægelse</span>}
+
               {event.is_sensory === true && <span class="event-category sensory">Sansning</span>}
             </div>
 
@@ -101,6 +105,12 @@ function formatTime(time: string) {
 
     <span class="sr-only" id="programme-status" aria-live="polite"></span>
   </div>
+
+  <div class="programme-footer">
+    <a class="programme-link" href="/spoergsmaal-og-praktik/">
+      Spørgsmål og praktik
+    </a>
+  </div>
 </section>
 
 <script>
@@ -120,6 +130,7 @@ function formatTime(time: string) {
     const status = programme.querySelector<HTMLElement>("#programme-status");
 
     // Dags dato i dansk tidszone
+
     const today = new Intl.DateTimeFormat("sv-SE", {
       timeZone: "Europe/Copenhagen",
       year: "numeric",
@@ -128,15 +139,18 @@ function formatTime(time: string) {
     }).format(new Date());
 
     // Find kommende arrangementer
+
     const upcomingEvents = events.filter((event) => {
       const date = event.dataset.date ?? "";
       return date !== "" && date >= today;
     });
 
     // Find datoerne for de næste tre arrangementer
+
     const upcomingDates = [...new Set(upcomingEvents.slice(0, 3).map((event) => event.dataset.date ?? ""))];
 
     // Opret datovælgerens muligheder
+
     upcomingDates.forEach((date) => {
       const option = document.createElement("option");
 
@@ -163,9 +177,11 @@ function formatTime(time: string) {
 
       const matchingEvents = upcomingEvents.filter((event) => {
         // Datofilter
+
         const matchesDate = selectedDate === "all" || event.dataset.date === selectedDate;
 
         // Aldersfilter
+
         let matchesAge = true;
 
         if (selectedAge !== "all") {
@@ -178,6 +194,7 @@ function formatTime(time: string) {
         }
 
         // Oplevelsesfiltre
+
         const matchesCategory =
           activeFilters.length === 0 ||
           activeFilters.some((filter) => {
@@ -188,6 +205,7 @@ function formatTime(time: string) {
       });
 
       // Vis maksimalt tre matchende arrangementer
+
       const visibleEvents = matchingEvents.slice(0, 3);
 
       events.forEach((event) => {
@@ -196,9 +214,11 @@ function formatTime(time: string) {
       });
 
       // Nederste streg ved sidste synlige arrangement
+
       visibleEvents.at(-1)?.classList.add("last-visible");
 
       // Besked ved ingen resultater
+
       if (noEvents) {
         noEvents.hidden = visibleEvents.length !== 0;
       }
@@ -209,10 +229,12 @@ function formatTime(time: string) {
     }
 
     // Datofilter og aldersfilter
+
     dateFilter?.addEventListener("change", filterEvents);
     ageFilter?.addEventListener("change", filterEvents);
 
     // Aktiver og deaktiver oplevelsesfiltre
+
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const isActive = button.getAttribute("aria-pressed") === "true";
@@ -224,11 +246,14 @@ function formatTime(time: string) {
     });
 
     // Vis kommende arrangementer ved indlæsning
+
     filterEvents();
   }
 </script>
 
 <style>
+  /* Overordnet layout */
+
   .programme {
     padding-top: clamp(80px, 8vw, 140px);
     padding-bottom: clamp(80px, 8vw, 140px);
@@ -237,35 +262,60 @@ function formatTime(time: string) {
     font-family: var(--font-body);
   }
 
+  /* Introduktion */
+
   .programme-intro {
     margin-left: 25%;
     margin-right: 12.5%;
   }
 
   .programme-intro h2 {
-    margin: 0 0 24px;
-    font-family: var(--font-heading, var(--font-body));
+    margin: 0 0 30px;
+    font-family: var(--font-heading);
     font-size: clamp(32px, 4vw, 64px);
     font-weight: 700;
     line-height: 1.1;
     text-transform: uppercase;
   }
 
+  .programme-description {
+    max-width: 700px;
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.625;
+  }
+
+  .programme-description p {
+    margin: 0;
+    line-height: inherit;
+  }
+
+  .programme-description p + p {
+    margin-top: 20px;
+  }
+
+  /* Afsluttende link */
+
+  .programme-footer {
+    margin: 30px 12.5% 0 25%;
+  }
+
   .programme-link {
     display: inline-block;
-    font-size: clamp(18px, 1.5vw, 24px);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: auto;
   }
 
   .programme-content {
-    margin: 64px 12.5% 0;
+    margin: 40px 12.5% 0;
   }
 
   /* ========================================
-              FILTRE
-              ======================================== */
+     FILTRE
+     ======================================== */
 
   .programme-filters {
     display: flex;
@@ -340,9 +390,10 @@ function formatTime(time: string) {
       color: var(--color-text);
     }
   }
+
   /* ========================================
-                    ARRANGEMENTER
-                    ======================================== */
+     ARRANGEMENTER
+     ======================================== */
 
   .programme-event {
     position: relative;
@@ -411,6 +462,7 @@ function formatTime(time: string) {
   }
 
   /* Farver til aktivitetskategorier */
+
   .event-category {
     display: inline-block;
     padding: 3px 8px;
@@ -435,6 +487,8 @@ function formatTime(time: string) {
     background: #cbb631;
   }
 
+  /* Aktivitetsbilleder */
+
   .event-media {
     grid-column: 5 / 7;
     grid-row: 1;
@@ -458,8 +512,8 @@ function formatTime(time: string) {
   }
 
   /* ========================================
-                    DESKTOP – HOVER
-                    ======================================== */
+     DESKTOP – HOVER
+     ======================================== */
 
   @media (min-width: 1024px) and (hover: hover) {
     .event-media {
@@ -494,8 +548,8 @@ function formatTime(time: string) {
   }
 
   /* ========================================
-                    TABLET
-                    ======================================== */
+     TABLET
+     ======================================== */
 
   @media (max-width: 1023px), (hover: none) {
     .programme {
@@ -503,8 +557,8 @@ function formatTime(time: string) {
       padding-bottom: 64px;
     }
 
-    .programme-intro {
-      margin: 0 var(--page-gutter);
+    .programme-footer {
+      margin: 24px var(--page-gutter) 0;
     }
 
     .programme-content {
@@ -543,8 +597,8 @@ function formatTime(time: string) {
   }
 
   /* ========================================
-                  MOBIL
-           ======================================== */
+     MOBIL
+     ======================================== */
 
   @media (max-width: 767px) {
     .programme {
@@ -552,12 +606,26 @@ function formatTime(time: string) {
       padding-bottom: 48px;
     }
 
-    .programme-intro h2 {
-      margin-bottom: 16px;
+    /* Asymmetrisk introduktion */
+
+    .programme-intro {
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
     }
 
+    .programme-intro h2 {
+      margin-bottom: 24px;
+    }
+
+    .programme-description {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Kalenderens bredere grid */
+
     .programme-content {
-      margin-top: 32px;
+      margin: 40px var(--page-gutter) 0;
     }
 
     /* Filtre */
@@ -567,7 +635,7 @@ function formatTime(time: string) {
       flex-wrap: wrap;
       justify-content: flex-start;
       align-items: center;
-      gap: 12px 16px;
+      gap: 12px 24px;
       margin-bottom: 24px;
       font-size: 14px;
     }
@@ -576,8 +644,10 @@ function formatTime(time: string) {
     #age-filter {
       width: auto;
       max-width: 100%;
-      padding-right: 8px;
+      padding: 4px 8px 4px 0;
     }
+
+    /* Linjeskift mellem filtertyper */
 
     .programme-filters::before {
       content: "";
@@ -587,8 +657,11 @@ function formatTime(time: string) {
       margin-top: -12px;
     }
 
+    /* Venstrestillede oplevelsesfiltre */
+
     .filter-button {
       order: 2;
+      padding: 4px 0;
       text-align: left;
     }
 
@@ -647,6 +720,7 @@ function formatTime(time: string) {
       grid-column: 2;
       grid-row: 2;
       justify-content: flex-start;
+      align-items: center;
     }
 
     .event-category {
@@ -672,6 +746,12 @@ function formatTime(time: string) {
 
     .event-time {
       margin: 0;
+    }
+
+    /* Afsluttende link */
+
+    .programme-footer {
+      margin: 32px 8.3333% 0 16.6667%;
     }
   }
 </style>

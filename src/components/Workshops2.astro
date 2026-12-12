@@ -50,7 +50,8 @@ const workshops = [
 
 <style>
   .workshops-alternative {
-    padding-block: clamp(80px, 8vw, 140px);
+    padding-top: clamp(32px, 4vw, 64px);
+    padding-bottom: clamp(80px, 8vw, 140px);
     background: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -158,35 +159,70 @@ const workshops = [
     }
 
     h2 {
-      margin: 0 var(--page-gutter) 32px;
+      margin: 0 var(--page-gutter) 40px;
       font-size: clamp(28px, 7vw, 36px);
     }
 
     .workshops-grid {
       grid-template-columns: minmax(0, 1fr);
-      margin-inline: var(--page-gutter);
-      gap: 48px;
+      margin-inline: 0;
+      gap: 90px;
     }
 
     .workshop-card:nth-child(even) {
-      margin-top: 8.3333vw;
+      margin-top: 0;
     }
 
+    /* Asymmetrisk billedplacering */
+
+    .workshop-image {
+      width: 75%;
+    }
+
+    .workshop-card:nth-child(odd) .workshop-image {
+      margin-right: auto;
+    }
+
+    .workshop-card:nth-child(even) .workshop-image {
+      margin-left: auto;
+    }
+
+    /* Tekstplacering */
+
+    .workshop-card h3,
+    .workshop-card p,
+    .workshop-card a {
+      width: 67%;
+      margin-left: 8.3333%;
+    }
+
+    .workshop-card:nth-child(even) h3,
+    .workshop-card:nth-child(even) p,
+    .workshop-card:nth-child(even) a {
+      margin-left: 25%;
+    }
+
+    /* Typografi og spacing */
+
     .workshop-card h3 {
-      margin-top: 20px;
+      margin-top: 30px;
       font-size: 24px;
+      line-height: 1.05;
     }
 
     .workshop-card p {
-      margin-top: 16px;
+      margin-top: 30px;
+      font-size: 16px;
+      line-height: 26px;
     }
 
     .workshop-card .workshop-subtitle {
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .workshop-card a {
-      margin-top: 16px;
+      margin-top: 20px;
+      font-size: 18px;
     }
   }
 
