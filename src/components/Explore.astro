@@ -1,0 +1,328 @@
+---
+const activities = [
+  {
+    title: "Læserummet",
+    image: "/images/explore-1.webp",
+    alt: "Et barn læser Lille Louisiana",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+  {
+    title: "Maduko Teater",
+    image: "/images/explore-2.webp",
+    alt: "Børn i Maduko Teater",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+  {
+    title: "Byg med Lego",
+    image: "/images/explore-3.webp",
+    alt: "Kreativ aktivitet med Lego",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+  {
+    title: "Malerværkstedet",
+    image: "/images/explore-4.webp",
+    alt: "Malerværkstedet i Børnehuset",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+  {
+    title: "Børnecaféen",
+    image: "/images/explore-5.webp",
+    alt: "Børnecaféen på Louisiana",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+  {
+    title: "Skulpturhaven & Sølunden",
+    image: "/images/explore-6.webp",
+    alt: "De grønne omgivelser ved Louisiana",
+    floor: "Stueetagen",
+    description: "Gå på opdagelse i Lille Louisiana, og fordyb jer i kunstens verden gennem fortællinger og illustrationer.",
+  },
+];
+---
+
+<section id="udforsk" class="explore" aria-labelledby="explore-heading">
+  <div class="explore-intro">
+    <h2 id="explore-heading">Udforsk Børnehuset</h2>
+
+    <div class="explore-text">
+      <p>I Louisiana Børnehus kan børn og deres voksne udforske kunsten med hænderne først. I de åbne værksteder er der plads til at tegne, male, forme og eksperimentere med forskellige materialer, teknikker og kunstneriske udtryk.</p>
+
+      <p>Værkstederne henter inspiration fra Louisianas aktuelle udstillinger og inviterer til kreativ udfoldelse, leg og nye opdagelser.</p>
+
+      <p>
+        <strong>Alle værksteder er gratis.</strong>
+      </p>
+    </div>
+  </div>
+  <!-- Interaktiv aktivitetsvisning -->
+
+  <div class="explore-interactive">
+    <!-- Aktivitetsbilleder -->
+
+    <div class="explore-images">
+      {activities.map((activity, index) => (
+        <img src={activity.image} alt={activity.alt} class:list={["explore-image", { "is-active": index === 0 }]} data-index={index} loading="lazy" decoding="async" aria-hidden={index !== 0 ? "true" : "false"} />
+      ))}
+    </div>
+
+    <!-- Aktivitetsnavigation -->
+
+    <div class="explore-navigation">
+      {activities.map((activity, index) => (
+        <div class:list={["explore-item", { "is-active": index === 0 }]} data-index={index}>
+          <button type="button" class="explore-trigger" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`explore-details-${index}`}>
+            {activity.title}
+          </button>
+
+          <div class="explore-details" id={`explore-details-${index}`} hidden={index !== 0}>
+            <p class="explore-description">{activity.description}</p>
+
+            {activity.floor && <p class="explore-floor">Sted: {activity.floor}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .explore {
+    padding-top: clamp(80px, 8vw, 140px);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  /* Introduktion */
+
+  .explore-intro {
+    margin-left: 25%;
+    margin-right: 5.5%;
+  }
+
+  /* Overskrift */
+
+  .explore-intro h2 {
+    margin: 0 0 40px;
+    font-family: var(--font-heading, var(--font-body));
+    font-size: clamp(32px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  /* Brødtekst */
+
+  .explore-text {
+    width: 67.6%;
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .explore-text p {
+    margin: 0 0 24px;
+  }
+
+  .explore-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Interaktiv aktivitetsvisning */
+
+  .explore-interactive {
+    display: grid;
+    grid-template-columns: 70% 2% 21% 7%;
+    align-items: start;
+    margin-top: clamp(48px, 5vw, 80px);
+  }
+
+  /* Aktivitetsbilleder */
+
+  .explore-images {
+    grid-column: 1;
+    position: relative;
+    aspect-ratio: 1.54 / 1;
+    overflow: hidden;
+  }
+
+  .explore-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 800ms ease-in-out;
+  }
+
+  .explore-image.is-active {
+    opacity: 1;
+  }
+
+  /* Aktivitetsnavigation */
+
+  .explore-navigation {
+    padding-top: clamp(40px, 5.5vw, 100px);
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 1.5vw, 24px);
+  }
+  .explore-item {
+    cursor: pointer;
+  }
+
+  .explore-details {
+    cursor: default;
+  }
+
+  /* Aktivitetstitler */
+
+  .explore-trigger {
+    width: 100%;
+
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: clamp(20px, 2.1vw, 34px);
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    text-decoration: underline;
+    color: #c9c9c9;
+    cursor: pointer;
+    transition: color 300ms ease-in-out;
+  }
+
+  .explore-item.is-active .explore-trigger,
+  .explore-trigger:hover {
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .explore-trigger:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Aktivitetsbeskrivelser */
+
+  .explore-details {
+    margin-top: 16px;
+    font-family: var(--font-body);
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.6;
+  }
+
+  .explore-description {
+    margin: 0;
+  }
+
+  .explore-floor {
+    margin: 16px 0 12px;
+    font-size: 1em;
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    color: var(--color-text);
+  }
+
+  /* Tablet og mobil */
+
+  @media (max-width: 1023px) {
+    .explore {
+      padding-top: 64px;
+    }
+
+    .explore-intro {
+      margin: 0 var(--page-gutter);
+    }
+
+    .explore-text {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .explore {
+      padding-top: 48px;
+    }
+
+    .explore-intro h2 {
+      margin-bottom: 24px;
+    }
+  }
+</style>
+
+<script>
+  const explore = document.querySelector("#udforsk");
+
+  if (explore) {
+    const items = explore.querySelectorAll(".explore-item");
+    const images = explore.querySelectorAll(".explore-image");
+    const triggers = explore.querySelectorAll(".explore-trigger");
+    const navigation = explore.querySelector(".explore-navigation");
+
+    // Skift aktiv aktivitet
+    function activateActivity(activeIndex: number) {
+      items.forEach((item, index) => {
+        const isActive = index === activeIndex;
+
+        item.classList.toggle("is-active", isActive);
+
+        const details = item.querySelector<HTMLElement>(".explore-details");
+        const trigger = item.querySelector(".explore-trigger");
+
+        if (details) {
+          details.hidden = !isActive;
+        }
+
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", String(isActive));
+        }
+      });
+
+      // Skift aktivt billede
+      images.forEach((image, index) => {
+        image.classList.toggle("is-active", index === activeIndex);
+      });
+    }
+    // Vend tilbage til standardaktiviteten
+    navigation?.addEventListener("mouseleave", () => {
+      if (window.matchMedia("(hover: hover)").matches && !navigation.contains(document.activeElement)) {
+        activateActivity(0);
+      }
+    });
+
+    // Interaktion med mus, touch og tastatur
+    // Interaktion med mus
+    items.forEach((item, index) => {
+      item.addEventListener("mouseenter", () => {
+        if (window.matchMedia("(hover: hover)").matches) {
+          activateActivity(index);
+        }
+      });
+    });
+
+    // Interaktion med touch og tastatur
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener("click", () => {
+        activateActivity(index);
+      });
+
+      trigger.addEventListener("focus", () => {
+        activateActivity(index);
+      });
+    });
+  }
+</script>
