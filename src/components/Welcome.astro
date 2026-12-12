@@ -12,7 +12,7 @@
 
     <nav class="welcome-links" aria-label="Planlæg jeres besøg">
       <a href="/praktisk">Spørgsmål & praktik</a>
-      <a href="/praktisk#tilgaengelighed">Tilgængelighed</a>
+      <a href="/praktisk#tilgaengelighed">Børnecaféen</a>
     </nav>
 
     <!-- Sponsor -->
@@ -21,14 +21,17 @@
       <img src="/images/panduro_square.webp" alt="Panduro" loading="lazy" decoding="async" width="598" height="560" />
 
       <p>
-        <a href="https://panduro.com/da-dk">PANDURO</a>
-        er sponsor af materialer til Louisiana Børnehus.
+        <a href="https://panduro.com/da-dk">PANDURO</a> er sponsor af materialer til Louisiana Børnehus.
       </p>
     </div>
+  </div>
 
-    <!-- Relaterede links -->
+  <!-- Relaterede links -->
 
-    <nav class="welcome-related" aria-label="Oplev mere på Louisiana">
+  <div class="welcome-related">
+    <h3 id="related-heading">Se mere her</h3>
+
+    <nav class="related-links" aria-labelledby="related-heading">
       <a href="https://louisiana.dk/">Louisianas historie</a>
       <a href="https://louisiana.dk/">Arkitektur & historie</a>
       <a href="https://louisiana.dk/">Skulpturparken</a>
@@ -95,7 +98,7 @@
   /* Sponsor */
 
   .welcome-sponsor {
-    margin-top: clamp(40px, 4.5vw, 72px);
+    margin-top: clamp(48px, 4.5vw, 72px);
   }
 
   .welcome-sponsor img {
@@ -108,9 +111,9 @@
   }
 
   .welcome-sponsor p {
-    margin: 20px 0 0;
+    margin: clamp(48px, 6vw, 100px) 0 0;
     font-family: var(--font-body);
-    font-size: clamp(14px, 1vw, 16px);
+    font-size: clamp(16px, 1.3vw, 20px);
     font-weight: 400;
     line-height: 1.6;
   }
@@ -118,29 +121,61 @@
   /* Relaterede links */
 
   .welcome-related {
+    display: grid;
+    grid-template-columns: 4.1667% 20.8333% 47% 28%;
+    align-items: start;
+    margin-top: clamp(80px, 8vw, 140px);
+  }
+
+  .welcome-related h3 {
+    grid-column: 2;
+    margin: 0;
+    padding-right: 16px;
+    font-family: var(--font-heading, var(--font-body));
+    font-size: clamp(22px, 2.1vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .related-links {
+    grid-column: 3;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    margin-top: clamp(64px, 8vw, 120px);
+    gap: 24px;
     font-family: var(--font-body);
-    font-size: clamp(16px, 1.2vw, 20px);
+    font-size: clamp(18px, 1.4vw, 22px);
     font-weight: 400;
     line-height: 1.5;
   }
 
   /* Tekstlinks og hover */
 
+  /* Tekstlinks og hover */
+
   .welcome a {
+    position: relative;
+    display: inline-block;
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 500ms ease-in-out;
+    text-decoration: none;
   }
 
-  .welcome a:hover {
-    text-decoration-color: transparent;
+  .welcome a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 500ms ease-in-out;
+  }
+
+  .welcome a:hover::after {
+    transform: scaleX(0);
   }
 
   .welcome a:focus-visible {
@@ -160,6 +195,18 @@
       width: auto;
       margin-left: 16.6667%;
       margin-right: 8.3333%;
+    }
+
+    .welcome-related {
+      display: block;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+      margin-top: 80px;
+    }
+
+    .welcome-related h3 {
+      margin-bottom: 32px;
+      padding-right: 0;
     }
   }
 
@@ -208,16 +255,24 @@
     }
 
     .welcome-sponsor p {
-      margin-top: 16px;
-      font-size: 14px;
+      margin-top: 32px;
+      font-size: 16px;
     }
 
     /* Relaterede links */
 
     .welcome-related {
       margin-top: 64px;
+    }
+
+    .welcome-related h3 {
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+
+    .related-links {
       font-size: 18px;
-      gap: 12px;
+      gap: 16px;
     }
   }
 

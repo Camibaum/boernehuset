@@ -1,0 +1,362 @@
+---
+const primaryLinks = [
+  { title: "Planlæg dit besøg", href: "https://louisiana.dk/" },
+  { title: "Udstillinger", href: "https://louisiana.dk/" },
+  { title: "Det sker", href: "https://louisiana.dk/" },
+  { title: "Museet", href: "https://louisiana.dk/" },
+];
+
+const informationLinks = [
+  { title: "Om os", href: "https://louisiana.dk/" },
+  { title: "For undervisere", href: "https://louisiana.dk/" },
+  { title: "For presse", href: "https://louisiana.dk/" },
+  { title: "Louisiana Klubben", href: "https://louisiana.dk/" },
+];
+
+const practicalLinks = [
+  { title: "Køb billet", href: "https://louisiana.dk/" },
+  { title: "Bliv medlem", href: "https://louisiana.dk/" },
+  { title: "Giv et gavekort", href: "https://louisiana.dk/" },
+  { title: "Åbningstider", href: "/praktisk" },
+  { title: "Find vej", href: "/wayfinding" },
+  { title: "Ofte stillede spørgsmål", href: "/praktisk" },
+];
+
+const externalLinks = [
+  { title: "Louisiana Channel", href: "https://channel.louisiana.dk/" },
+  { title: "Webbutik", href: "https://louisiana.dk/" },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-navigation">
+    <!-- Sekundær navigation -->
+
+    <nav class="footer-secondary" aria-label="Information og praktiske links">
+      <div class="footer-link-group">
+        {informationLinks.map((link) => (
+          <a href={link.href}>{link.title}</a>
+        ))}
+      </div>
+
+      <div class="footer-link-group">
+        {practicalLinks.map((link) => (
+          <a href={link.href}>{link.title}</a>
+        ))}
+      </div>
+    </nav>
+
+    <!-- Primær navigation -->
+
+    <nav class="footer-primary" aria-label="Louisianas hovednavigation">
+      {primaryLinks.map((link) => (
+        <a href={link.href}>{link.title}</a>
+      ))}
+    </nav>
+
+    <!-- Eksterne links -->
+
+    <nav class="footer-external" aria-label="Louisianas øvrige platforme">
+      {externalLinks.map((link) => (
+        <a href={link.href}>
+          <span>{link.title}</span>
+
+          <svg class="footer-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12H21M13 4L21 12L13 20" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- Copyright og sociale medier -->
+
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      <p>Copyright Louisiana Museum of Modern Art</p>
+      <a href="https://louisiana.dk/">Terms, conditions and cookies</a>
+    </div>
+
+    <nav class="footer-social" aria-label="Sociale medier og nyhedsbrev">
+      <a href="https://www.facebook.com/">Facebook</a>
+      <a href="https://www.instagram.com/">Instagram</a>
+      <a href="https://louisiana.dk/">Tilmeld nyhedsbrev</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  /* Overordnet layout */
+
+  .site-footer {
+    padding-top: clamp(56px, 5vw, 80px);
+    padding-bottom: clamp(40px, 4vw, 64px);
+    background: #1a1a1a;
+    color: #f8f7f5;
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  /* Navigationsgrid */
+
+  .footer-navigation {
+    display: grid;
+    grid-template-columns: 25% 41.6667% 29.1666%;
+    align-items: start;
+  }
+
+  /* Sekundær navigation */
+
+  .footer-secondary {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-left: var(--page-gutter);
+    padding-right: 24px;
+    font-size: clamp(14px, 1.05vw, 16px);
+    line-height: 1.5;
+  }
+
+  .footer-link-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  /* Primær navigation */
+
+  .footer-primary {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(24px, 2.5vw, 40px);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  /* Eksterne links */
+
+  .footer-external {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    font-size: clamp(18px, 1.5vw, 24px);
+    line-height: 1.4;
+  }
+
+  .footer-external a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 3vw, 48px);
+    text-decoration: none;
+  }
+
+  .footer-external a span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 500ms ease-in-out;
+  }
+
+  /* Navigationspile */
+
+  .footer-arrow {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: #a6a6a6;
+    transition:
+      transform 500ms ease-in-out,
+      color 300ms ease-in-out;
+  }
+
+  /* .footer-external a:hover .footer-arrow {
+    transform: translateX(5px);
+    color: #f8f7f5;
+  } */
+
+  .footer-external a:hover span {
+    text-decoration-color: transparent;
+  }
+
+  /* Tekstlinks */
+
+  .site-footer a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 500ms ease-in-out;
+  }
+
+  .footer-primary a,
+  .footer-secondary a,
+  .footer-bottom a {
+    text-decoration-line: underline;
+  }
+
+  .site-footer a:hover {
+    text-decoration-color: transparent;
+  }
+
+  .site-footer a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  /* Footerens nederste del */
+
+  .footer-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: clamp(100px, 12vw, 180px);
+    padding: 0 var(--page-gutter);
+    font-size: 13px;
+    line-height: 1.6;
+    color: #999999;
+  }
+
+  /* Copyright */
+
+  .footer-legal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .footer-legal p {
+    margin: 0;
+  }
+
+  /* Sociale medier */
+
+  .footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1023px) {
+    .footer-navigation {
+      grid-template-columns: 25% 41.6667% 29.1666%;
+    }
+
+    .footer-primary {
+      font-size: 28px;
+      gap: 28px;
+    }
+
+    .footer-external {
+      font-size: 18px;
+    }
+
+    .footer-external a {
+      gap: 12px;
+    }
+
+    .footer-arrow {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .site-footer {
+      padding-top: 40px;
+      padding-bottom: 64px;
+    }
+
+    /* Asymmetrisk grid */
+
+    .footer-navigation {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 56px;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+    }
+
+    /* Primær navigation først */
+
+    .footer-primary {
+      order: 1;
+      font-size: 26px;
+      gap: 24px;
+      line-height: 1.4;
+    }
+
+    /* Eksterne links */
+
+    .footer-external {
+      order: 2;
+      align-items: flex-start;
+      font-size: 20px;
+      gap: 12px;
+    }
+
+    .footer-external a {
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    /* Sekundær navigation */
+
+    .footer-secondary {
+      order: 3;
+      padding: 0;
+      font-size: 15px;
+      gap: 40px;
+    }
+
+    .footer-link-group {
+      gap: 16px;
+    }
+
+    /* Footerens nederste del */
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 120px;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .footer-social {
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  /* Reduceret bevægelse */
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer a,
+    .footer-external a span,
+    .footer-arrow {
+      transition: none;
+    }
+
+    .footer-external a:hover .footer-arrow {
+      transform: none;
+    }
+  }
+</style>
