@@ -1,0 +1,58 @@
+<section id="digitale-skaerme" class="digital-screens" aria-label="Digitale skærme">
+  <!-- Skærm 1 -->
+  <div class="screen-frame">
+    <div class="video-placeholder"></div>
+  </div>
+
+  <!-- Skærm 2 -->
+  <div class="screen-frame">
+    <div class="video-placeholder"></div>
+  </div>
+
+  <!-- Skærm 3 -->
+  <div class="screen-frame">
+    <div class="video-placeholder"></div>
+  </div>
+</section>
+
+<style>
+  /* Overordnet layout */
+
+  .digital-screens {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(80px, 10vw, 160px);
+    padding-top: clamp(64px, 8vw, 120px);
+    padding-bottom: clamp(80px, 10vw, 160px);
+    background: var(--color-background);
+  }
+
+  /* Sort skærmramme */
+
+  .screen-frame {
+    width: 75%;
+    margin: 0 auto;
+  }
+
+  /* Midlertidig videocontainer */
+
+  .video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #303030;
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .digital-screens {
+      gap: 64px;
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+
+    .screen-frame {
+      width: 91.6667%;
+    }
+  }
+</style>

@@ -1,0 +1,98 @@
+<section class="digital-intro" aria-label="Børnehusets digitale univers">
+  <div class="intro-content">
+    <h1 class="visually-hidden" id="digital-heading">
+      Børnehusets digitale univers
+    </h1>
+
+    <p class="intro-lead">Med afsæt i Børnehusets egen visuelle identitet er der udviklet skræddersyet digitalt indhold til husets skærme. Formålet er at skabe en tydeligere sammenhæng mellem Børnehusets fysiske rammer, kreative aktiviteter og digitale formidling.</p>
+
+    <p>Hvor Louisiana danner den overordnede visuelle ramme, giver Børnehusets subbrand mulighed for at arbejde med et mere legende og levende udtryk, der henvender sig til børn og deres voksne.</p>
+
+    <p>Gennem bevægelse, grafik og visuel historiefortælling bliver skærmene en integreret del af besøgsoplevelsen – med plads til nysgerrighed, inspiration og nye opdagelser.</p>
+  </div>
+</section>
+
+<style>
+  .digital-intro {
+    padding-top: clamp(64px, 8vw, 120px);
+    padding-bottom: clamp(32px, 4vw, 64px);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .intro-content {
+    width: 47%;
+    margin-left: 25%;
+  }
+
+  /* Brødtekst */
+
+  .intro-content p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 32px;
+  }
+
+  .intro-content p + p {
+    margin-top: 32px;
+  }
+
+  /* Indledende afsnit */
+
+  .intro-content .intro-lead {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .intro-content .intro-lead + p {
+    margin-top: 56px;
+  }
+
+  /* Semantisk overskrift, som ikke vises visuelt */
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Mobil */
+
+  @media (max-width: 767px) {
+    .digital-intro {
+      padding-top: 48px;
+      padding-bottom: 24px;
+    }
+
+    .intro-content {
+      width: auto;
+      margin-left: 16.6667%;
+      margin-right: 8.3333%;
+    }
+
+    .intro-content p {
+      font-size: 12px;
+      line-height: 26px;
+    }
+
+    .intro-content .intro-lead {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    .intro-content p + p {
+      margin-top: 24px;
+    }
+
+    .intro-content .intro-lead + p {
+      margin-top: 32px;
+    }
+  }
+</style>
