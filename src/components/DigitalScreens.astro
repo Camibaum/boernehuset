@@ -1,17 +1,7 @@
 <section id="digitale-skaerme" class="digital-screens" aria-label="Digitale skærme">
-  <!-- Skærm 1 -->
-  <div class="screen-frame">
-    <div class="video-placeholder"></div>
-  </div>
-
-  <!-- Skærm 2 -->
-  <div class="screen-frame">
-    <div class="video-placeholder"></div>
-  </div>
-
   <!-- Skærm 3 -->
   <div class="screen-frame">
-    <div class="video-placeholder"></div>
+    <video class="screen-video" src="/videos/mockup.mp4" autoplay muted loop playsinline></video>
   </div>
 </section>
 
@@ -27,7 +17,7 @@
     background: var(--color-background);
   }
 
-  /* Sort skærmramme */
+  /* Skærmramme */
 
   .screen-frame {
     width: 75%;
@@ -39,6 +29,16 @@
   .video-placeholder {
     width: 100%;
     aspect-ratio: 16 / 9;
+    background: #303030;
+  }
+
+  /* Video */
+
+  .screen-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     background: #303030;
   }
 
